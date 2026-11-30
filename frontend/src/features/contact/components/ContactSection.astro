@@ -1,0 +1,285 @@
+---
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Clock from '@lucide/astro/icons/clock';
+import MapPin from '@lucide/astro/icons/map-pin';
+import MessageSquare from '@lucide/astro/icons/message-square';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import type { BusinessProfile, SiteMode } from '@/domain/business';
+import { isVerified } from '@/domain/validation';
+
+interface Props {
+  mode: SiteMode;
+  eyebrow: string;
+  heading: string;
+  lead: string;
+  profile: BusinessProfile;
+  whatsappUrl: string | null;
+  instagramUrl: string | null;
+  facebookUrl: string | null;
+  previewNoticeTitle: string;
+  previewNoticeBody: string;
+  pendingChecklist: readonly string[];
+}
+
+const {
+  mode,
+  eyebrow,
+  heading,
+  lead,
+  profile,
+  whatsappUrl,
+  instagramUrl,
+  facebookUrl,
+  previewNoticeTitle,
+  previewNoticeBody,
+  pendingChecklist,
+} = Astro.props;
+
+const verifiedAddress = isVerified(profile.address) ? profile.address.value : null;
+const verifiedHours = isVerified(profile.hours) ? profile.hours.value : null;
+---
+
+<section id="contacto" class="contact-section" aria-labelledby="contacto-heading">
+  <Container>
+    <div class="contact-section__grid">
+      <div class="contact-section__main">
+        <SectionHeading
+          eyebrow={eyebrow}
+          title={heading}
+          lead={lead}
+          headingId="contacto-heading"
+          surface="dark"
+        />
+
+        <dl class="contact-details">
+          <div class="contact-detail">
+            <dt>
+              <MapPin size={18} stroke-width={2} aria-hidden="true" class="contact-detail__icon" />
+              <span>Ubicación</span>
+            </dt>
+            <dd>
+              {verifiedAddress
+                ? `${verifiedAddress}, ${profile.displayCity}`
+                : `${profile.displayCity} — dirección exacta de atención al público por confirmar con el propietario.`}
+            </dd>
+          </div>
+
+          <div class="contact-detail">
+            <dt>
+              <Clock size={18} stroke-width={2} aria-hidden="true" class="contact-detail__icon" />
+              <span>Horarios ({profile.timezone})</span>
+            </dt>
+            <dd>
+              {verifiedHours ? (
+                <ul class="contact-hours">
+                  {verifiedHours.map((slot) => (
+                    <li>{slot}</li>
+                  ))}
+                </ul>
+              ) : (
+                'Horarios vigentes pendientes de confirmación oficial antes de publicar.'
+              )}
+            </dd>
+          </div>
+
+          <div class="contact-detail">
+            <dt>
+              <MessageSquare
+                size={18}
+                stroke-width={2}
+                aria-hidden="true"
+                class="contact-detail__icon"
+              />
+              <span>Canal de pedidos</span>
+            </dt>
+            <dd>
+              {whatsappUrl ? (
+                <div class="contact-cta">
+                  <Button href={whatsappUrl} variant="primary" external>
+                    <span>Pedir por WhatsApp</span>
+                    <ArrowUpRight size={18} stroke-width={2} aria-hidden="true" />
+                  </Button>
+                </div>
+              ) : (
+                'Enlace de WhatsApp desactivado en modo preview hasta recibir autorización escrita del número oficial.'
+              )}
+            </dd>
+          </div>
+        </dl>
+
+        {(instagramUrl || facebookUrl) && (
+          <div class="contact-socials" aria-label="Redes sociales verificadas">
+            {instagramUrl && (
+              <Button href={instagramUrl} variant="secondary" surface="dark" external>
+                <span>Instagram oficial</span>
+                <ArrowUpRight size={18} stroke-width={2} aria-hidden="true" />
+              </Button>
+            )}
+            {facebookUrl && (
+              <Button href={facebookUrl} variant="secondary" surface="dark" external>
+                <span>Facebook oficial</span>
+                <ArrowUpRight size={18} stroke-width={2} aria-hidden="true" />
+              </Button>
+            )}
+          </div>
+        )}
+      </div>
+
+      {mode === 'preview' && (
+        <aside class="readiness-panel" aria-labelledby="readiness-title" data-reveal>
+          <div class="readiness-panel__header">
+            <ShieldCheck
+              size={22}
+              stroke-width={2}
+              aria-hidden="true"
+              class="readiness-panel__icon"
+            />
+            <h3 id="readiness-title" class="type-h3 readiness-panel__title">
+              {previewNoticeTitle}
+            </h3>
+          </div>
+          <p class="type-body readiness-panel__body">{previewNoticeBody}</p>
+          <p class="type-eyebrow readiness-panel__subtitle">
+            Datos necesarios para activar producción
+          </p>
+          <ul class="readiness-panel__list">
+            {pendingChecklist.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </aside>
+      )}
+    </div>
+  </Container>
+</section>
+
+<style>
+  .contact-section {
+    padding-block: var(--section-py);
+    background-color: var(--color-bg);
+  }
+
+  .contact-section__grid {
+    display: grid;
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  @media (min-width: 64rem) {
+    .contact-section__grid {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-12);
+    }
+  }
+
+  .contact-section__main {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .contact-details {
+    display: grid;
+    gap: var(--space-5);
+    margin: 0;
+  }
+
+  .contact-detail {
+    display: grid;
+    gap: var(--space-2);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .contact-detail dt {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-text);
+  }
+
+  .contact-detail__icon {
+    color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  .contact-detail dd {
+    margin: 0;
+    color: var(--color-text-muted);
+    max-width: 58ch;
+  }
+
+  .contact-hours {
+    margin: 0;
+    padding-left: var(--space-4);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .contact-cta {
+    padding-top: var(--space-2);
+  }
+
+  .contact-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .readiness-panel {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+  }
+
+  @media (min-width: 64rem) {
+    .readiness-panel {
+      padding: var(--space-8);
+    }
+  }
+
+  .readiness-panel__header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .readiness-panel__icon {
+    color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  .readiness-panel__title {
+    margin: 0;
+    color: var(--color-text);
+  }
+
+  .readiness-panel__body {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .readiness-panel__subtitle {
+    margin: var(--space-2) 0 0;
+    color: var(--color-accent);
+  }
+
+  .readiness-panel__list {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding-left: var(--space-5);
+    color: var(--color-text);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+</style>

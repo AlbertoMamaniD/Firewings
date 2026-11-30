@@ -1,0 +1,79 @@
+---
+import type { ImageMetadata } from 'astro';
+
+import comboImage from '@/assets/images/offer-combo-concept.jpg';
+import friesImage from '@/assets/images/offer-fries-concept.jpg';
+import wingsImage from '@/assets/images/offer-wings-concept.jpg';
+import Container from '@/components/ui/Container.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import type { OfferImageKey, OfferItem } from '@/domain/business';
+
+import OfferCard from './OfferCard.astro';
+
+interface Props {
+  eyebrow: string;
+  heading: string;
+  lead: string;
+  items: readonly OfferItem[];
+}
+
+const { eyebrow, heading, lead, items } = Astro.props;
+
+const imageMap: Record<OfferImageKey, ImageMetadata> = {
+  wings: wingsImage,
+  fries: friesImage,
+  combo: comboImage,
+};
+---
+
+<section id="propuesta" class="offer-section" aria-labelledby="propuesta-heading">
+  <Container>
+    <div class="offer-section__inner">
+      <SectionHeading
+        eyebrow={eyebrow}
+        title={heading}
+        lead={lead}
+        headingId="propuesta-heading"
+        surface="dark"
+      />
+
+      <div class="offer-grid">
+        {items.map((item) => (
+          <OfferCard item={item} image={imageMap[item.imageKey]} />
+        ))}
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .offer-section {
+    padding-block: var(--section-py);
+    background-color: var(--color-bg);
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .offer-section__inner {
+    display: grid;
+    gap: var(--space-10);
+  }
+
+  .offer-grid {
+    display: grid;
+    gap: var(--space-6);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (min-width: 48rem) {
+    .offer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .offer-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-6);
+    }
+  }
+</style>

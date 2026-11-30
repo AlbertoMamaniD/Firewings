@@ -1,0 +1,49 @@
+:root {
+  --duration-press: 100ms;
+  --duration-ui: 150ms;
+  --duration-disclosure: 220ms;
+  --duration-reveal: 400ms;
+  --duration-media: 320ms;
+
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* Progressive editorial reveal: visible by default when JS or IO is absent */
+[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+html[data-reveal-ready='true'] [data-reveal='pending'] {
+  opacity: 0;
+  transform: translateY(0.75rem);
+}
+
+html[data-reveal-ready='true'] [data-reveal='visible'] {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--duration-reveal) var(--ease-enter),
+    transform var(--duration-reveal) var(--ease-enter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+  }
+
+  html[data-reveal-ready='true'] [data-reveal='pending'] {
+    opacity: 1;
+    transform: none;
+  }
+}

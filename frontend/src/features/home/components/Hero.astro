@@ -1,0 +1,230 @@
+---
+import { Picture } from 'astro:assets';
+import ArrowDown from '@lucide/astro/icons/arrow-down';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+
+import heroImage from '@/assets/images/hero-wings-concept.jpg';
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import type { SiteMode } from '@/domain/business';
+
+interface Props {
+  mode: SiteMode;
+  eyebrow: string;
+  headline: string;
+  lead: string;
+  primaryCtaLabel: string;
+  primaryCtaHref: string;
+  primaryCtaExternal?: boolean;
+  secondaryCtaLabel: string;
+  secondaryCtaHref: string;
+  imageAlt: string;
+  imageCaption: string;
+  cityLabel: string;
+}
+
+const {
+  mode,
+  eyebrow,
+  headline,
+  lead,
+  primaryCtaLabel,
+  primaryCtaHref,
+  primaryCtaExternal = false,
+  secondaryCtaLabel,
+  secondaryCtaHref,
+  imageAlt,
+  imageCaption,
+  cityLabel,
+} = Astro.props;
+---
+
+<section class="hero" aria-labelledby="hero-heading">
+  <Container>
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="type-eyebrow hero__eyebrow">{eyebrow}</p>
+        <h1 id="hero-heading" class="type-display hero__title">
+          {headline}
+        </h1>
+        <p class="type-lead hero__lead">{lead}</p>
+
+        <div class="hero__actions">
+          <Button href={primaryCtaHref} variant="primary" external={primaryCtaExternal}>
+            <span>{primaryCtaLabel}</span>
+            {primaryCtaExternal && <ArrowUpRight size={18} stroke-width={2} aria-hidden="true" />}
+          </Button>
+
+          <Button href={secondaryCtaHref} variant="secondary" surface="dark">
+            <span>{secondaryCtaLabel}</span>
+            <ArrowDown size={18} stroke-width={2} aria-hidden="true" />
+          </Button>
+        </div>
+
+        <dl class="hero__facts" aria-label="Resumen de alcance">
+          <div class="hero__fact">
+            <dt>Ciudad</dt>
+            <dd>{cityLabel}</dd>
+          </div>
+          <div class="hero__fact">
+            <dt>Rubro</dt>
+            <dd>Alitas, papas y comida rápida</dd>
+          </div>
+          <div class="hero__fact">
+            <dt>Estado</dt>
+            <dd>{mode === 'preview' ? 'Propuesta conceptual' : 'Sitio oficial'}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <figure class="hero__media">
+        <div class="hero__frame">
+          <Picture
+            src={heroImage}
+            alt={imageAlt}
+            formats={['avif', 'webp']}
+            widths={[360, 480, 640, 768, 1024, 1280]}
+            sizes="(max-width: 1023px) 100vw, 52vw"
+            loading="eager"
+            fetchpriority="high"
+            decoding="sync"
+            class="hero__img"
+          />
+          {mode === 'preview' && <span class="hero__badge">Imagen conceptual</span>}
+        </div>
+        {mode === 'preview' && (
+          <figcaption class="type-caption hero__caption">{imageCaption}</figcaption>
+        )}
+      </figure>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .hero {
+    padding-block: var(--space-10) var(--space-16);
+    background-color: var(--color-bg);
+  }
+
+  @media (min-width: 64rem) {
+    .hero {
+      padding-block: var(--space-12) var(--space-20);
+    }
+  }
+
+  .hero__grid {
+    display: grid;
+    gap: var(--space-8);
+    align-items: center;
+  }
+
+  @media (min-width: 64rem) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-12);
+    }
+  }
+
+  .hero__copy {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .hero__eyebrow {
+    margin: 0;
+    color: var(--color-accent);
+  }
+
+  .hero__title {
+    margin: 0;
+    color: var(--color-text);
+  }
+
+  .hero__lead {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding-top: var(--space-2);
+  }
+
+  .hero__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: var(--space-4);
+    margin: var(--space-4) 0 0;
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .hero__fact {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .hero__fact dt {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .hero__fact dd {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .hero__media {
+    margin: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .hero__frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border-subtle);
+    background-color: var(--color-surface);
+    aspect-ratio: 4 / 3;
+  }
+
+  @media (min-width: 64rem) {
+    .hero__frame {
+      aspect-ratio: 3 / 2;
+    }
+  }
+
+  .hero__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero__badge {
+    position: absolute;
+    left: var(--space-3);
+    bottom: var(--space-3);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-pill);
+    background-color: rgb(17 16 15 / 0.86);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  .hero__caption {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+</style>

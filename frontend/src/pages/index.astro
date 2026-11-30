@@ -1,0 +1,128 @@
+---
+import Footer from '@/components/layout/Footer.astro';
+import Header from '@/components/layout/Header.astro';
+import { siteConfig } from '@/config/site';
+import {
+  brandStoryContent,
+  businessProfile,
+  contactContent,
+  heroContent,
+  previewBannerContent,
+} from '@/content/business';
+import { faqItems, faqSectionContent } from '@/content/faq';
+import { primaryNavigation } from '@/content/navigation';
+import { offerItems, offerSectionContent } from '@/content/offers';
+import { assertReleaseGate } from '@/domain/validation';
+import ContactSection from '@/features/contact/components/ContactSection.astro';
+import { buildVerifiedExternalUrl, buildWhatsAppUrl } from '@/features/contact/contact-link';
+import FaqSection from '@/features/faq/components/FaqSection.astro';
+import BrandStory from '@/features/home/components/BrandStory.astro';
+import Hero from '@/features/home/components/Hero.astro';
+import OfferSection from '@/features/offer/components/OfferSection.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { buildLocalBusinessJsonLd, buildPageMetadata } from '@/lib/seo';
+
+assertReleaseGate({
+  mode: siteConfig.mode,
+  siteUrl: siteConfig.siteUrl,
+  ownerApproved: siteConfig.ownerApproved,
+  profile: businessProfile,
+});
+
+const whatsappUrl = buildWhatsAppUrl(businessProfile.whatsapp, businessProfile.whatsappPrefillText);
+const instagramUrl = buildVerifiedExternalUrl(businessProfile.instagram, ['instagram.com']);
+const facebookUrl = buildVerifiedExternalUrl(businessProfile.facebook, ['facebook.com']);
+
+const primaryCtaHref = whatsappUrl ?? '#contacto';
+const primaryCtaLabel = whatsappUrl
+  ? heroContent.primaryCtaProduction
+  : heroContent.primaryCtaPreview;
+const primaryCtaExternal = Boolean(whatsappUrl);
+
+const metadata = buildPageMetadata({
+  mode: siteConfig.mode,
+  siteUrl: siteConfig.siteUrl,
+  pathname: '/',
+  title:
+    siteConfig.mode === 'preview'
+      ? 'FireWings Tarija — Propuesta web conceptual'
+      : 'FireWings Tarija — Alitas crocantes y pedidos en Tarija',
+  description:
+    'Propuesta comercial web para FireWings Tarija, Bolivia: presentación clara de alitas, papas fritas y combos pensada para consulta rápida en móvil.',
+});
+
+const jsonLd = buildLocalBusinessJsonLd(businessProfile, siteConfig.siteUrl, siteConfig.mode);
+---
+
+<BaseLayout metadata={metadata} lang={siteConfig.lang} jsonLd={jsonLd}>
+  <Header
+    brandName={businessProfile.name}
+    cityLabel={businessProfile.displayCity}
+    mode={siteConfig.mode}
+    previewBannerLabel={previewBannerContent.label}
+    previewBannerDetail={previewBannerContent.detail}
+    navigation={primaryNavigation}
+    ctaLabel={primaryCtaLabel}
+    ctaHref={primaryCtaHref}
+    ctaExternal={primaryCtaExternal}
+  />
+
+  <main id="contenido-principal">
+    <Hero
+      mode={siteConfig.mode}
+      eyebrow={heroContent.eyebrow}
+      headline={heroContent.headline}
+      lead={heroContent.lead}
+      primaryCtaLabel={primaryCtaLabel}
+      primaryCtaHref={primaryCtaHref}
+      primaryCtaExternal={primaryCtaExternal}
+      secondaryCtaLabel={heroContent.secondaryCta}
+      secondaryCtaHref="#propuesta"
+      imageAlt={heroContent.heroImageAlt}
+      imageCaption={heroContent.heroImageCaption}
+      cityLabel={businessProfile.displayCity}
+    />
+
+    <OfferSection
+      eyebrow={offerSectionContent.eyebrow}
+      heading={offerSectionContent.heading}
+      lead={offerSectionContent.lead}
+      items={offerItems}
+    />
+
+    <BrandStory
+      eyebrow={brandStoryContent.eyebrow}
+      heading={brandStoryContent.heading}
+      lead={brandStoryContent.lead}
+      pillars={brandStoryContent.pillars}
+    />
+
+    <ContactSection
+      mode={siteConfig.mode}
+      eyebrow={contactContent.eyebrow}
+      heading={contactContent.heading}
+      lead={contactContent.lead}
+      profile={businessProfile}
+      whatsappUrl={whatsappUrl}
+      instagramUrl={instagramUrl}
+      facebookUrl={facebookUrl}
+      previewNoticeTitle={contactContent.previewNoticeTitle}
+      previewNoticeBody={contactContent.previewNoticeBody}
+      pendingChecklist={contactContent.pendingChecklist}
+    />
+
+    <FaqSection
+      eyebrow={faqSectionContent.eyebrow}
+      heading={faqSectionContent.heading}
+      lead={faqSectionContent.lead}
+      items={faqItems}
+    />
+  </main>
+
+  <Footer
+    brandName={businessProfile.name}
+    cityLabel={businessProfile.displayCity}
+    mode={siteConfig.mode}
+    navigation={primaryNavigation}
+  />
+</BaseLayout>

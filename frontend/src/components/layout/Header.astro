@@ -1,0 +1,328 @@
+---
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Info from '@lucide/astro/icons/info';
+import Menu from '@lucide/astro/icons/menu';
+import X from '@lucide/astro/icons/x';
+
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import type { NavItem, SiteMode } from '@/domain/business';
+
+interface Props {
+  brandName: string;
+  cityLabel: string;
+  mode: SiteMode;
+  previewBannerLabel: string;
+  previewBannerDetail: string;
+  navigation: readonly NavItem[];
+  ctaLabel: string;
+  ctaHref: string;
+  ctaExternal?: boolean;
+}
+
+const {
+  brandName,
+  cityLabel,
+  mode,
+  previewBannerLabel,
+  previewBannerDetail,
+  navigation,
+  ctaLabel,
+  ctaHref,
+  ctaExternal = false,
+} = Astro.props;
+
+const wordmark = brandName.replace(/\s+Tarija$/i, '').toUpperCase();
+---
+
+{mode === 'preview' && (
+  <div class="preview-ribbon" role="note" aria-label="Aviso de modo propuesta conceptual">
+    <Container>
+      <div class="preview-ribbon__inner">
+        <Info size={16} stroke-width={2} aria-hidden="true" class="preview-ribbon__icon" />
+        <p class="preview-ribbon__text">
+          <strong>{previewBannerLabel}:</strong> {previewBannerDetail}
+        </p>
+      </div>
+    </Container>
+  </div>
+)}
+
+<header class="site-header">
+  <Container>
+    <div class="site-header__bar">
+      <a href="/" class="brand-mark">
+        <span class="brand-mark__word">{wordmark}</span>
+        <span class="brand-mark__divider" aria-hidden="true"></span>
+        <span class="brand-mark__city">{cityLabel}</span>
+        <span class="sr-only"> — Inicio</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <ul class="desktop-nav__list">
+          {navigation.map((item) => (
+            <li>
+              <a href={item.href} class="desktop-nav__link">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <div class="desktop-cta-wrap">
+          <Button href={ctaHref} variant="primary" external={ctaExternal}>
+            <span>{ctaLabel}</span>
+            {ctaExternal && <ArrowUpRight size={18} stroke-width={2} aria-hidden="true" />}
+          </Button>
+        </div>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="mobile-nav-panel"
+          aria-label="Abrir menú de navegación"
+        >
+          <Menu size={22} stroke-width={2} aria-hidden="true" class="nav-toggle__icon-open" />
+          <X size={22} stroke-width={2} aria-hidden="true" class="nav-toggle__icon-close" />
+        </button>
+      </div>
+    </div>
+  </Container>
+
+  <nav id="mobile-nav-panel" class="mobile-nav" data-nav-panel aria-label="Navegación móvil">
+    <Container>
+      <ul class="mobile-nav__list">
+        {navigation.map((item) => (
+          <li>
+            <a href={item.href} class="mobile-nav__link">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="mobile-nav__cta">
+        <Button href={ctaHref} variant="primary" external={ctaExternal} class="w-full">
+          <span>{ctaLabel}</span>
+          {ctaExternal && <ArrowUpRight size={18} stroke-width={2} aria-hidden="true" />}
+        </Button>
+      </div>
+    </Container>
+  </nav>
+</header>
+
+<style>
+  .preview-ribbon {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border-subtle);
+    color: var(--color-text-muted);
+    padding-block: var(--space-2);
+  }
+
+  .preview-ribbon__inner {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .preview-ribbon__icon {
+    flex-shrink: 0;
+    margin-top: 0.1875rem;
+    color: var(--color-accent);
+  }
+
+  .preview-ribbon__text {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+
+  .preview-ribbon__text strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .site-header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: var(--header-height);
+  }
+
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 2.75rem;
+    text-decoration: none;
+    color: var(--color-text);
+  }
+
+  .brand-mark__word {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.625rem;
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+
+  .brand-mark__divider {
+    width: 0.25rem;
+    height: 0.25rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-accent);
+  }
+
+  .brand-mark__city {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 24rem) {
+    .brand-mark__divider,
+    .brand-mark__city {
+      display: none;
+    }
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .desktop-nav__list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .desktop-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: var(--space-1);
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color var(--duration-ui) var(--ease-ui);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .desktop-nav__link:hover {
+      color: var(--color-text);
+    }
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .desktop-cta-wrap {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-ui) var(--ease-ui),
+      border-color var(--duration-ui) var(--ease-ui);
+  }
+
+  /* Without JS, hide the JS-only toggle button and keep mobile links accessible inline */
+  :global(html:not([data-js='enabled'])) .nav-toggle {
+    display: none;
+  }
+
+  .nav-toggle__icon-close {
+    display: none;
+  }
+
+  .nav-toggle[aria-expanded='true'] .nav-toggle__icon-open {
+    display: none;
+  }
+
+  .nav-toggle[aria-expanded='true'] .nav-toggle__icon-close {
+    display: block;
+  }
+
+  .mobile-nav {
+    border-top: 1px solid var(--color-border-subtle);
+    background-color: var(--color-surface);
+    padding-block: var(--space-4) var(--space-5);
+  }
+
+  .mobile-nav[hidden] {
+    display: none;
+  }
+
+  .mobile-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  :global(html[data-js='enabled']) .mobile-nav__list {
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .mobile-nav__link {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: var(--space-2);
+    color: var(--color-text);
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+  }
+
+  .mobile-nav__cta {
+    margin-top: var(--space-4);
+  }
+
+  @media (min-width: 64rem) {
+    .desktop-nav,
+    .desktop-cta-wrap {
+      display: inline-flex;
+    }
+
+    .nav-toggle,
+    .mobile-nav {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,94 @@
+---
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+
+import Footer from '@/components/layout/Footer.astro';
+import Header from '@/components/layout/Header.astro';
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import { siteConfig } from '@/config/site';
+import { businessProfile, previewBannerContent } from '@/content/business';
+import { primaryNavigation } from '@/content/navigation';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { buildPageMetadata } from '@/lib/seo';
+
+const metadata = buildPageMetadata({
+  mode: 'preview',
+  siteUrl: null,
+  pathname: '/404',
+  title: 'Página no encontrada — FireWings Tarija',
+  description: 'La ruta solicitada no existe en esta propuesta web para FireWings Tarija.',
+});
+
+const rootNavigation = primaryNavigation.map((item) => ({
+  ...item,
+  href: `/${item.href}`,
+}));
+---
+
+<BaseLayout metadata={metadata} lang={siteConfig.lang}>
+  <Header
+    brandName={businessProfile.name}
+    cityLabel={businessProfile.displayCity}
+    mode={siteConfig.mode}
+    previewBannerLabel={previewBannerContent.label}
+    previewBannerDetail={previewBannerContent.detail}
+    navigation={rootNavigation}
+    ctaLabel="Volver al inicio"
+    ctaHref="/"
+  />
+
+  <main id="contenido-principal" class="not-found">
+    <Container>
+      <div class="not-found__box">
+        <p class="type-eyebrow not-found__eyebrow">Error 404</p>
+        <h1 class="type-display not-found__title">No encontramos esa página.</h1>
+        <p class="type-lead not-found__lead">
+          El enlace que abriste no corresponde a ninguna sección de esta propuesta web para
+          FireWings Tarija.
+        </p>
+        <div>
+          <Button href="/" variant="primary">
+            <ArrowLeft size={18} stroke-width={2} aria-hidden="true" />
+            <span>Ir a la página principal</span>
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </main>
+
+  <Footer
+    brandName={businessProfile.name}
+    cityLabel={businessProfile.displayCity}
+    mode={siteConfig.mode}
+    navigation={rootNavigation}
+  />
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: var(--space-20);
+    min-height: 55svh;
+    display: grid;
+    align-items: center;
+  }
+
+  .not-found__box {
+    display: grid;
+    gap: var(--space-5);
+    max-width: 40rem;
+  }
+
+  .not-found__eyebrow {
+    margin: 0;
+    color: var(--color-accent);
+  }
+
+  .not-found__title {
+    margin: 0;
+  }
+
+  .not-found__lead {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+</style>

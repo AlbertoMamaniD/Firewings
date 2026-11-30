@@ -1,0 +1,19 @@
+# Dependencias y build
+node_modules/
+dist/
+.astro/
+
+# Entorno local
+.env
+.env.*
+!.env.example
+
+# Reportes y cachés de pruebas
+playwright-report/
+test-results/
+coverage/
+
+# Sistema y editor
+.DS_Store
+Thumbs.db
+*.log

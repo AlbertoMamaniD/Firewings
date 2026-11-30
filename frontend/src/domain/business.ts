@@ -1,0 +1,62 @@
+export type EvidenceStatus = 'verified' | 'unverified' | 'conflict' | 'outdated';
+
+export interface VerifiedField<T> {
+  readonly value: T | null;
+  readonly status: EvidenceStatus;
+  readonly sourceIds: readonly string[];
+  readonly checkedAt: string | null;
+}
+
+export type SiteMode = 'preview' | 'production';
+
+export type BusinessSector = 'food' | 'fitness' | 'other';
+
+export interface BusinessProfile {
+  readonly name: string;
+  readonly displayCity: string;
+  readonly timezone: 'America/La_Paz';
+  readonly sector: VerifiedField<BusinessSector>;
+  readonly location: VerifiedField<string>;
+  readonly address: VerifiedField<string>;
+  readonly whatsapp: VerifiedField<string>;
+  readonly whatsappPrefillText: VerifiedField<string>;
+  readonly instagram: VerifiedField<string>;
+  readonly facebook: VerifiedField<string>;
+  readonly deliveryPlatformUrl: VerifiedField<string>;
+  readonly hours: VerifiedField<readonly string[]>;
+  readonly logoApproved: boolean;
+  readonly photographyApproved: boolean;
+}
+
+export type OfferImageKey = 'wings' | 'fries' | 'combo';
+
+export interface OfferItem {
+  readonly id: string;
+  readonly eyebrow: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly highlights: readonly string[];
+  readonly priceBobCents: VerifiedField<number>;
+  readonly imageKey: OfferImageKey;
+  readonly imageAlt: string;
+  readonly isConceptualImage: boolean;
+}
+
+export interface BrandPillar {
+  readonly id: string;
+  readonly index: string;
+  readonly title: string;
+  readonly description: string;
+  readonly note: string;
+}
+
+export interface FaqItem {
+  readonly id: string;
+  readonly question: string;
+  readonly answer: string;
+}
+
+export interface NavItem {
+  readonly href: string;
+  readonly label: string;
+}

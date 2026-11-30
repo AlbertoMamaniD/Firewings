@@ -1,0 +1,61 @@
+const DESKTOP_MEDIA_QUERY = '(min-width: 64rem)';
+
+export function initNavigation(): () => void {
+  const toggleButton = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const mobilePanel = document.querySelector<HTMLElement>('[data-nav-panel]');
+
+  if (!toggleButton || !mobilePanel) {
+    return () => {};
+  }
+
+  const desktopQuery = window.matchMedia(DESKTOP_MEDIA_QUERY);
+
+  const setExpanded = (expanded: boolean, restoreFocus = false): void => {
+    toggleButton.setAttribute('aria-expanded', String(expanded));
+    mobilePanel.hidden = !expanded;
+    if (!expanded && restoreFocus) {
+      toggleButton.focus();
+    }
+  };
+
+  // Progressive enhancement: start collapsed on mobile only when JS is active
+  document.documentElement.dataset.js = 'enabled';
+  setExpanded(false);
+
+  const onToggleClick = (): void => {
+    const isExpanded = toggleButton.getAttribute('aria-expanded') === 'true';
+    setExpanded(!isExpanded);
+  };
+
+  const onKeyDown = (event: KeyboardEvent): void => {
+    if (event.key === 'Escape' && toggleButton.getAttribute('aria-expanded') === 'true') {
+      event.preventDefault();
+      setExpanded(false, true);
+    }
+  };
+
+  const onPanelClick = (event: MouseEvent): void => {
+    const target = event.target;
+    if (target instanceof HTMLElement && target.closest('a')) {
+      setExpanded(false);
+    }
+  };
+
+  const onDesktopChange = (event: MediaQueryListEvent): void => {
+    if (event.matches) {
+      setExpanded(false);
+    }
+  };
+
+  toggleButton.addEventListener('click', onToggleClick);
+  document.addEventListener('keydown', onKeyDown);
+  mobilePanel.addEventListener('click', onPanelClick);
+  desktopQuery.addEventListener('change', onDesktopChange);
+
+  return () => {
+    toggleButton.removeEventListener('click', onToggleClick);
+    document.removeEventListener('keydown', onKeyDown);
+    mobilePanel.removeEventListener('click', onPanelClick);
+    desktopQuery.removeEventListener('change', onDesktopChange);
+  };
+}

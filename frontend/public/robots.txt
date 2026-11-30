@@ -1,0 +1,4 @@
+# En modo preview, el control de indexacion se aplica mediante <meta name="robots" content="noindex, nofollow">.
+# No bloquear crawlers aqui permite que lean la directiva noindex cuando corresponda.
+User-agent: *
+Allow: /

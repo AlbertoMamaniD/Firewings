@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FireWings Tarija">
+  <rect width="64" height="64" rx="12" fill="#11100F" />
+  <rect x="3" y="3" width="58" height="58" rx="9" fill="none" stroke="#73685E" stroke-width="2" />
+  <path d="M16 18h18v6H23v6h10v6H23v10h-7V18Zm21 0h6l3 16 3-16h6l-6 28h-6l-3-14-3 14h-6l6-28Z" fill="#FAF5EC" />
+  <rect x="16" y="50" width="32" height="4" rx="2" fill="#FF693D" />
+</svg>

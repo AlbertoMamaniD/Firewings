@@ -1,0 +1,109 @@
+---
+import Container from '@/components/ui/Container.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import type { BrandPillar } from '@/domain/business';
+
+interface Props {
+  eyebrow: string;
+  heading: string;
+  lead: string;
+  pillars: readonly BrandPillar[];
+}
+
+const { eyebrow, heading, lead, pillars } = Astro.props;
+---
+
+<section id="enfoque" class="story-section" data-surface="light" aria-labelledby="enfoque-heading">
+  <Container>
+    <div class="story-section__inner">
+      <SectionHeading
+        eyebrow={eyebrow}
+        title={heading}
+        lead={lead}
+        headingId="enfoque-heading"
+        surface="light"
+      />
+
+      <ol class="pillar-list">
+        {pillars.map((pillar) => (
+          <li class="pillar-item" data-reveal>
+            <span class="pillar-item__index" aria-hidden="true">
+              {pillar.index}
+            </span>
+            <div class="pillar-item__content">
+              <h3 class="type-h3 pillar-item__title">{pillar.title}</h3>
+              <p class="type-body pillar-item__desc">{pillar.description}</p>
+              <p class="type-caption pillar-item__note">{pillar.note}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .story-section {
+    padding-block: var(--section-py);
+    background-color: var(--color-light-bg);
+    color: var(--color-light-text);
+  }
+
+  .story-section__inner {
+    display: grid;
+    gap: var(--space-10);
+  }
+
+  .pillar-list {
+    display: grid;
+    gap: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--color-light-border);
+  }
+
+  .pillar-item {
+    display: grid;
+    gap: var(--space-4);
+    padding-block: var(--space-6);
+    border-bottom: 1px solid var(--color-light-border);
+  }
+
+  @media (min-width: 48rem) {
+    .pillar-item {
+      grid-template-columns: 5rem minmax(0, 1fr);
+      gap: var(--space-8);
+      padding-block: var(--space-8);
+    }
+  }
+
+  .pillar-item__index {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+    line-height: 1;
+    color: var(--color-accent-ink);
+  }
+
+  .pillar-item__content {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .pillar-item__title {
+    margin: 0;
+    color: var(--color-light-text);
+  }
+
+  .pillar-item__desc {
+    margin: 0;
+    color: var(--color-light-text);
+  }
+
+  .pillar-item__note {
+    margin: var(--space-1) 0 0;
+    color: var(--color-light-muted);
+    font-weight: 500;
+  }
+</style>

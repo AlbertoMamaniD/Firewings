@@ -1,0 +1,68 @@
+---
+import '@/styles/global.css';
+
+import type { LocalBusinessJsonLd, PageMetadata } from '@/lib/seo';
+
+interface Props {
+  metadata: PageMetadata;
+  lang?: string;
+  jsonLd?: LocalBusinessJsonLd | null;
+}
+
+const { metadata, lang = 'es-BO', jsonLd = null } = Astro.props;
+const serializedJsonLd = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : null;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{metadata.title}</title>
+    <meta name="description" content={metadata.description} />
+    <meta name="robots" content={metadata.robots} />
+    <meta name="theme-color" content="#11100F" />
+
+    {metadata.canonicalUrl && <link rel="canonical" href={metadata.canonicalUrl} />}
+
+    <meta property="og:type" content={metadata.ogType} />
+    <meta property="og:locale" content={metadata.ogLocale} />
+    <meta property="og:title" content={metadata.title} />
+    <meta property="og:description" content={metadata.description} />
+    {metadata.canonicalUrl && <meta property="og:url" content={metadata.canonicalUrl} />}
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/fonts/barlow-condensed-latin-800-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/manrope-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    {serializedJsonLd && (
+      <script is:inline type="application/ld+json" set:html={serializedJsonLd} />
+    )}
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">
+      Saltar al contenido principal
+    </a>
+    <slot />
+
+    <script>
+      import { initNavigation } from '@/scripts/navigation';
+      import { initReveal } from '@/scripts/reveal';
+
+      initNavigation();
+      initReveal();
+    </script>
+  </body>
+</html>
