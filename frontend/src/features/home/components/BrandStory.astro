@@ -44,7 +44,7 @@ const { heading, lead, ambienceImageAlt, mapsUrl, pillars } = Astro.props;
         <div class="story-stamp">
           <Image
             src={firewingsEmblem}
-            alt="Emblema oficial de Fire Wings — Sabor Intenso"
+            alt="Emblema de Fire Wings — Sabor Intenso"
             width={72}
             height={72}
             loading="eager"
@@ -110,6 +110,16 @@ const { heading, lead, ambienceImageAlt, mapsUrl, pillars } = Astro.props;
     margin: 0;
     display: grid;
     gap: var(--space-4);
+    width: 100%;
+    max-width: 26rem;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 64rem) {
+    .story-media {
+      max-width: none;
+      margin-inline: 0;
+    }
   }
 
   .story-media__frame {
@@ -118,21 +128,16 @@ const { heading, lead, ambienceImageAlt, mapsUrl, pillars } = Astro.props;
     border-radius: var(--radius-lg);
     border: 1px solid var(--color-light-border);
     background-color: var(--color-surface);
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 4;
     box-shadow: 0 16px 36px rgb(30 24 20 / 0.14);
   }
 
-  @media (min-width: 64rem) {
-    .story-media__frame {
-      aspect-ratio: 4 / 4.6;
-    }
-  }
-
   .story-media__img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 65%;
+    object-position: center;
     transition: transform var(--duration-media) var(--ease-enter);
   }
 

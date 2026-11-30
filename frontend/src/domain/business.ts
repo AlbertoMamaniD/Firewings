@@ -46,11 +46,16 @@ export interface OfferItem {
   readonly isConceptualImage: boolean;
 }
 
+export type FlavorImageKey =
+  'clasicas' | 'lemon-pepper' | 'barbacoa' | 'lemon-pepper-picante' | 'barbacoa-picante';
+
 export interface WingFlavor {
   readonly id: string;
   readonly name: string;
   readonly profile: string;
   readonly intensity: 'Suave' | 'Aromático' | 'Ahumado' | 'Picante medio' | 'Intenso';
+  readonly imageKey: FlavorImageKey;
+  readonly imageAlt: string;
 }
 
 export interface BrandPillar {
@@ -60,14 +65,14 @@ export interface BrandPillar {
   readonly note: string;
 }
 
-export interface SocialReelCard {
+export interface LocalVideoItem {
   readonly id: string;
   readonly tag: string;
+  readonly duration: string;
   readonly title: string;
   readonly caption: string;
-  readonly url: VerifiedField<string>;
-  readonly imageKey: 'ambience' | 'wings' | 'combo';
-  readonly imageAlt: string;
+  readonly src: string;
+  readonly poster: string;
 }
 
 export interface SignatureFeature {

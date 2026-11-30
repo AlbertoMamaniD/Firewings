@@ -1,0 +1,429 @@
+---
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import MapPin from '@lucide/astro/icons/map-pin';
+
+interface Props {
+  mapsUrl: string | null;
+}
+
+const { mapsUrl } = Astro.props;
+---
+
+<div class="location-map" data-location-map>
+  <div class="location-map__canvas">
+    <svg
+      viewBox="0 0 640 360"
+      class="location-map__svg"
+      role="img"
+      aria-label="Plano ilustrado de ubicación de Green Plaza sobre Calle Bolívar entre O'Connor y Junín en Tarija"
+    >
+      <defs>
+        <radialGradient id="fw-map-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ff6b3d" stop-opacity="0.38"></stop>
+          <stop offset="55%" stop-color="#f5b952" stop-opacity="0.14"></stop>
+          <stop offset="100%" stop-color="#ff6b3d" stop-opacity="0"></stop>
+        </radialGradient>
+
+        <linearGradient id="fw-bolivar-route" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ff6b3d" stop-opacity="0"></stop>
+          <stop offset="28%" stop-color="#f5b952" stop-opacity="0.72"></stop>
+          <stop offset="50%" stop-color="#ff6b3d" stop-opacity="0.95"></stop>
+          <stop offset="72%" stop-color="#f5b952" stop-opacity="0.72"></stop>
+          <stop offset="100%" stop-color="#ff6b3d" stop-opacity="0"></stop>
+        </linearGradient>
+
+        <pattern id="fw-map-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+          <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#221c19" stroke-width="0.8"></path>
+        </pattern>
+      </defs>
+
+      <!-- Dark architectural canvas -->
+      <rect width="640" height="360" fill="#120f0e"></rect>
+      <rect width="640" height="360" fill="url(#fw-map-grid)" opacity="0.65"></rect>
+
+      <!-- Upper row urban blocks -->
+      <g fill="#1b1614" stroke="#2c2420" stroke-width="1.2">
+        <rect x="-12" y="18" width="136" height="122" rx="10"></rect>
+        <rect x="164" y="18" width="312" height="122" rx="10"></rect>
+        <rect x="516" y="18" width="136" height="122" rx="10"></rect>
+      </g>
+
+      <!-- Architectural interior footprints (upper blocks) -->
+      <g fill="#221c19" stroke="#2f2622" stroke-width="0.9">
+        <rect x="14" y="40" width="84" height="78" rx="6"></rect>
+        <rect x="182" y="42" width="72" height="74" rx="6"></rect>
+        <rect x="540" y="40" width="84" height="78" rx="6"></rect>
+      </g>
+
+      <!-- Green Plaza architectural pocket on Calle Bolívar between O'Connor and Junín -->
+      <rect
+        x="270"
+        y="28"
+        width="202"
+        height="100"
+        rx="8"
+        fill="#192820"
+        stroke="#3b6e50"
+        stroke-width="1.4"
+      ></rect>
+      <rect
+        x="282"
+        y="38"
+        width="178"
+        height="80"
+        rx="5"
+        fill="#1e3127"
+        stroke="#2f563f"
+        stroke-width="1"
+        stroke-dasharray="4 4"
+      ></rect>
+
+      <!-- Lower row urban blocks -->
+      <g fill="#1b1614" stroke="#2c2420" stroke-width="1.2">
+        <rect x="-12" y="196" width="136" height="146" rx="10"></rect>
+        <rect x="164" y="196" width="312" height="146" rx="10"></rect>
+        <rect x="516" y="196" width="136" height="146" rx="10"></rect>
+      </g>
+
+      <!-- Architectural interior footprints (lower blocks) -->
+      <g fill="#221c19" stroke="#2f2622" stroke-width="0.9">
+        <rect x="14" y="218" width="84" height="96" rx="6"></rect>
+        <rect x="188" y="218" width="122" height="96" rx="6"></rect>
+        <rect x="330" y="218" width="122" height="96" rx="6"></rect>
+        <rect x="540" y="218" width="84" height="96" rx="6"></rect>
+      </g>
+
+      <!-- Street corridors -->
+      <!-- Calle O'Connor (left vertical) -->
+      <rect x="124" y="0" width="40" height="360" fill="#151110"></rect>
+      <line
+        x1="144"
+        y1="0"
+        x2="144"
+        y2="360"
+        stroke="#2c2420"
+        stroke-width="1.2"
+        stroke-dasharray="6 8"
+      ></line>
+
+      <!-- Calle Junín (right vertical) -->
+      <rect x="476" y="0" width="40" height="360" fill="#151110"></rect>
+      <line
+        x1="496"
+        y1="0"
+        x2="496"
+        y2="360"
+        stroke="#2c2420"
+        stroke-width="1.2"
+        stroke-dasharray="6 8"
+      ></line>
+
+      <!-- Calle Bolívar (central horizontal main axis) -->
+      <rect x="0" y="140" width="640" height="56" fill="#171311"></rect>
+      <line x1="0" y1="140" x2="640" y2="140" stroke="#362c27" stroke-width="1.2"></line>
+      <line x1="0" y1="196" x2="640" y2="196" stroke="#362c27" stroke-width="1.2"></line>
+      <line
+        x1="0"
+        y1="168"
+        x2="640"
+        y2="168"
+        stroke="#2d2420"
+        stroke-width="1.2"
+        stroke-dasharray="8 8"
+      ></line>
+
+      <!-- Highlighted route segment along Calle Bolívar between O'Connor and Junín -->
+      <line
+        x1="144"
+        y1="168"
+        x2="496"
+        y2="168"
+        stroke="url(#fw-bolivar-route)"
+        stroke-width="3.2"
+        stroke-linecap="round"
+      ></line>
+
+      <!-- Intersection corner nodes -->
+      <circle cx="144" cy="168" r="4" fill="#151110" stroke="#f5b952" stroke-width="1.6"></circle>
+      <circle cx="496" cy="168" r="4" fill="#151110" stroke="#f5b952" stroke-width="1.6"></circle>
+
+      <!-- Street labels -->
+      <g
+        fill="#a3978e"
+        font-family="Manrope, system-ui, sans-serif"
+        font-size="11"
+        font-weight="700"
+        letter-spacing="1.6"
+      >
+        <text x="144" y="280" text-anchor="middle" transform="rotate(-90 144 280)">
+          CALLE O&apos;CONNOR
+        </text>
+        <text x="496" y="276" text-anchor="middle" transform="rotate(-90 496 276)">
+          CALLE JUNÍN
+        </text>
+      </g>
+
+      <text
+        x="248"
+        y="186"
+        fill="#f5b952"
+        font-family="Manrope, system-ui, sans-serif"
+        font-size="11.5"
+        font-weight="700"
+        letter-spacing="2"
+      >
+        CALLE BOLÍVAR
+      </text>
+
+      <!-- Glowing location beacon -->
+      <circle cx="385" cy="128" r="64" fill="url(#fw-map-glow)"></circle>
+      <circle
+        cx="385"
+        cy="128"
+        r="24"
+        fill="none"
+        stroke="#ff6b3d"
+        stroke-width="1.5"
+        opacity="0.55"
+        class="location-map__pulse"
+      ></circle>
+
+      <!-- Connector stem from Green Plaza pin to Calle Bolívar -->
+      <line
+        x1="385"
+        y1="128"
+        x2="385"
+        y2="164"
+        stroke="#f5b952"
+        stroke-width="1.5"
+        stroke-dasharray="3 3"
+        opacity="0.85"
+      ></line>
+      <circle cx="385" cy="168" r="4.5" fill="#ff6b3d" stroke="#faf7f2" stroke-width="1.5"></circle>
+
+      <!-- Custom Fire Wings map pin -->
+      <g transform="translate(385, 128)">
+        <path
+          d="M 0 -30 C -11 -30 -19 -22 -19 -11 C -19 2 0 18 0 18 C 0 18 19 2 19 -11 C 19 -22 11 -30 0 -30 Z"
+          fill="#ff6b3d"
+          stroke="#faf7f2"
+          stroke-width="2"
+        ></path>
+        <circle cx="0" cy="-11" r="6" fill="#0f0d0c"></circle>
+        <circle cx="0" cy="-11" r="2.6" fill="#f5b952"></circle>
+      </g>
+
+      <!-- Pin callout card -->
+      <g transform="translate(273, 40)">
+        <rect
+          x="0"
+          y="0"
+          width="224"
+          height="44"
+          rx="8"
+          fill="#0f0d0c"
+          fill-opacity="0.94"
+          stroke="#f5b952"
+          stroke-opacity="0.7"
+          stroke-width="1.2"
+        ></rect>
+        <text
+          x="112"
+          y="18"
+          text-anchor="middle"
+          fill="#faf7f2"
+          font-family="Manrope, system-ui, sans-serif"
+          font-size="11.5"
+          font-weight="800"
+          letter-spacing="1.2"
+        >
+          FIRE WINGS · GREEN PLAZA
+        </text>
+        <text
+          x="112"
+          y="34"
+          text-anchor="middle"
+          fill="#f5b952"
+          font-family="Manrope, system-ui, sans-serif"
+          font-size="9.5"
+          font-weight="600"
+          letter-spacing="0.9"
+        >
+          BOLÍVAR ENTRE O&apos;CONNOR Y JUNÍN
+        </text>
+      </g>
+
+      <!-- Top-left area pill -->
+      <g transform="translate(18, 18)">
+        <rect
+          x="0"
+          y="0"
+          width="118"
+          height="26"
+          rx="13"
+          fill="#0f0d0c"
+          fill-opacity="0.88"
+          stroke="#362c27"
+          stroke-width="1"
+        ></rect>
+        <circle cx="15" cy="13" r="3.5" fill="#ff6b3d"></circle>
+        <text
+          x="26"
+          y="17"
+          fill="#d6cdc6"
+          font-family="Manrope, system-ui, sans-serif"
+          font-size="10"
+          font-weight="700"
+          letter-spacing="1"
+        >
+          TARIJA · CENTRO
+        </text>
+      </g>
+
+      <!-- Top-right architectural compass -->
+      <g transform="translate(596, 44)">
+        <circle
+          cx="0"
+          cy="0"
+          r="20"
+          fill="#0f0d0c"
+          fill-opacity="0.86"
+          stroke="#362c27"
+          stroke-width="1"
+        ></circle>
+        <polygon points="0,-13 4,-2 0,-5 -4,-2" fill="#ff6b3d"></polygon>
+        <polygon points="0,13 4,2 0,5 -4,2" fill="#6f655e"></polygon>
+        <text
+          x="0"
+          y="-16"
+          text-anchor="middle"
+          fill="#f5b952"
+          font-family="Manrope, system-ui, sans-serif"
+          font-size="8.5"
+          font-weight="800"
+        >
+          N
+        </text>
+      </g>
+    </svg>
+  </div>
+
+  {mapsUrl && (
+    <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="location-map__bar">
+      <span class="location-map__bar-main">
+        <MapPin size={16} stroke-width={2} aria-hidden="true" class="location-map__bar-icon" />
+        <span>Abrir ubicación exacta en Google Maps</span>
+      </span>
+      <ArrowUpRight size={16} stroke-width={2} aria-hidden="true" class="location-map__bar-arrow" />
+    </a>
+  )}
+</div>
+
+<style>
+  .location-map {
+    display: grid;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border-subtle);
+    background-color: #120f0e;
+    box-shadow: var(--shadow-surface);
+    transition: border-color var(--duration-ui) var(--ease-ui);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .location-map:hover {
+      border-color: rgb(245 185 82 / 0.45);
+    }
+  }
+
+  .location-map__canvas {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+
+  .location-map__svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .location-map__pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: fw-map-pulse 2.8s var(--ease-ui) infinite;
+  }
+
+  @keyframes fw-map-pulse {
+    0% {
+      transform: scale(0.85);
+      opacity: 0.7;
+    }
+
+    70% {
+      transform: scale(1.42);
+      opacity: 0;
+    }
+
+    100% {
+      transform: scale(1.42);
+      opacity: 0;
+    }
+  }
+
+  .location-map__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-height: 3rem;
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--color-border-subtle);
+    background-color: var(--color-surface);
+    color: var(--color-brand-gold);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+      background-color var(--duration-ui) var(--ease-ui),
+      color var(--duration-ui) var(--ease-ui);
+  }
+
+  .location-map__bar-main {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .location-map__bar-icon {
+    color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  .location-map__bar-arrow {
+    flex-shrink: 0;
+    transition: transform var(--duration-ui) var(--ease-enter);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .location-map__bar:hover {
+      background-color: var(--color-surface-elevated);
+      color: var(--color-text);
+    }
+
+    .location-map__bar:hover .location-map__bar-arrow {
+      transform: translate(2px, -2px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .location-map__pulse {
+      animation: none;
+    }
+
+    .location-map__bar:hover .location-map__bar-arrow {
+      transform: none;
+    }
+  }
+</style>

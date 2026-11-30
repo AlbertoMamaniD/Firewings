@@ -12,6 +12,8 @@ import SectionHeading from '@/components/ui/SectionHeading.astro';
 import type { BusinessProfile } from '@/domain/business';
 import { isVerified } from '@/domain/validation';
 
+import LocationMap from './LocationMap.astro';
+
 interface Props {
   heading: string;
   lead: string;
@@ -43,23 +45,13 @@ const verifiedPhone = isVerified(profile.whatsapp) ? profile.whatsapp.value : nu
               <MapPin size={18} stroke-width={2} aria-hidden="true" class="contact-detail__icon" />
               <span>Dirección en Tarija</span>
             </dt>
-            <dd>
+            <dd class="contact-detail__address">
               <p class="contact-detail__value">
                 {verifiedAddress
                   ? `${verifiedAddress}, ${profile.displayCity}`
                   : `${profile.displayCity} — dirección por confirmar.`}
               </p>
-              {mapsUrl && (
-                <a
-                  href={mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="contact-inline-link"
-                >
-                  <span>Abrir ubicación exacta en Google Maps</span>
-                  <ArrowUpRight size={15} stroke-width={2} aria-hidden="true" />
-                </a>
-              )}
+              <LocationMap mapsUrl={mapsUrl} />
             </dd>
           </div>
 
@@ -93,7 +85,7 @@ const verifiedPhone = isVerified(profile.whatsapp) ? profile.whatsapp.value : nu
             </dt>
             <dd>
               <p class="contact-detail__value contact-detail__phone">
-                {verifiedPhone ?? 'Número oficial pendiente de confirmación.'}
+                {verifiedPhone ?? 'Número pendiente de confirmación.'}
               </p>
             </dd>
           </div>
@@ -104,7 +96,7 @@ const verifiedPhone = isVerified(profile.whatsapp) ? profile.whatsapp.value : nu
         <div class="brand-card__emblem-wrap">
           <Image
             src={firewingsEmblem}
-            alt="Emblema oficial de Fire Wings Tarija"
+            alt="Emblema de Fire Wings Tarija"
             width={116}
             height={116}
             loading="eager"
@@ -193,10 +185,14 @@ const verifiedPhone = isVerified(profile.whatsapp) ? profile.whatsapp.value : nu
 
   .contact-detail dd {
     display: grid;
-    gap: var(--space-2);
+    gap: var(--space-3);
     margin: 0;
     color: var(--color-text-muted);
     max-width: 58ch;
+  }
+
+  .contact-detail__address {
+    max-width: 100%;
   }
 
   .contact-detail__value {
@@ -218,24 +214,6 @@ const verifiedPhone = isVerified(profile.whatsapp) ? profile.whatsapp.value : nu
     font-size: 1.0625rem;
     font-weight: 500;
     font-variant-numeric: tabular-nums;
-  }
-
-  .contact-inline-link {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
-    width: fit-content;
-    min-height: 2.75rem;
-    color: var(--color-brand-gold);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    text-decoration: underline;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .contact-inline-link:hover {
-      color: var(--color-accent-hover);
-    }
   }
 
   .brand-card {

@@ -8,7 +8,7 @@ import {
   contactContent,
   heroContent,
   signatureFeatures,
-  socialShowcaseContent,
+  videoShowcaseContent,
 } from '@/content/business';
 import { faqItems, faqSectionContent } from '@/content/faq';
 import { primaryNavigation } from '@/content/navigation';
@@ -34,9 +34,6 @@ assertReleaseGate({
 
 const whatsappUrl = buildWhatsAppUrl(businessProfile.whatsapp, businessProfile.whatsappPrefillText);
 const instagramUrl = buildVerifiedExternalUrl(businessProfile.instagram, ['instagram.com']);
-const instagramReelsUrl = buildVerifiedExternalUrl(businessProfile.instagramReelsUrl, [
-  'instagram.com',
-]);
 const mapsUrl = buildVerifiedExternalUrl(businessProfile.mapsUrl, [
   'google.com',
   'maps.app.goo.gl',
@@ -108,15 +105,11 @@ const jsonLd = buildLocalBusinessJsonLd(businessProfile, siteConfig.siteUrl, sit
       pillars={brandStoryContent.pillars}
     />
 
-    {instagramReelsUrl && (
-      <SocialShowcase
-        heading={socialShowcaseContent.heading}
-        lead={socialShowcaseContent.lead}
-        ctaLabel={socialShowcaseContent.ctaLabel}
-        reelsUrl={instagramReelsUrl}
-        cards={socialShowcaseContent.cards}
-      />
-    )}
+    <SocialShowcase
+      heading={videoShowcaseContent.heading}
+      lead={videoShowcaseContent.lead}
+      videos={videoShowcaseContent.videos}
+    />
 
     <ContactSection
       heading={contactContent.heading}

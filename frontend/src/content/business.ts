@@ -1,8 +1,8 @@
 import type {
   BrandPillar,
   BusinessProfile,
+  LocalVideoItem,
   SignatureFeature,
-  SocialReelCard,
 } from '@/domain/business';
 
 export const businessProfile: BusinessProfile = {
@@ -152,40 +152,39 @@ export const brandStoryContent = {
   ] satisfies readonly BrandPillar[],
 } as const;
 
-export const socialShowcaseContent = {
-  heading: 'Nuestros reels en @firewingsbol.',
-  lead: 'Reproducí directamente aquí nuestras alitas recién salidas de cocina y las noches en Green Plaza. Mirá el resto de videos y novedades en nuestra cuenta oficial.',
-  ctaLabel: 'Ver más reels en Instagram',
-  cards: [
+export const videoShowcaseContent = {
+  heading: 'Así salen nuestras alitas.',
+  lead: 'Glaseados al momento, papas rústicas doradas y bandejas listas para compartir o llevar. Tocá cualquier video para verlo aquí mismo.',
+  videos: [
     {
-      id: 'reel-dyyqbrpa72q',
-      tag: 'Reel oficial · @firewingsbol',
-      title: 'Sabor intenso recién salido de cocina',
-      caption: 'Tocá reproducir para ver el glaseado, las papas y las salsas en detalle.',
-      url: {
-        value: 'https://www.instagram.com/reel/DYYQBRPA72q/',
-        status: 'verified',
-        sourceIds: ['client-provided-reel-2026-11-30'],
-        checkedAt: '2026-11-30',
-      },
-      imageKey: 'wings',
-      imageAlt: 'Primer plano de alitas glaseadas con salsa intensa sobre plato oscuro.',
+      id: 'video-amor-primera-vista',
+      tag: 'Recién salidas',
+      duration: '0:15',
+      title: 'Amor a primera vista',
+      caption: 'Alitas humeantes recién bañadas en salsa, papas rústicas y bastones de zanahoria.',
+      src: '/videos/video-amor-primera-vista.mp4',
+      poster: '/videos/poster-amor-primera-vista.jpg',
     },
     {
-      id: 'reel-dag0onqspiq',
-      tag: 'Reel oficial · Green Plaza',
-      title: 'Noches de alitas y amigos en el centro',
-      caption: 'Mirá cómo salen las bandejas de Fire Wings en Tarija de 17:30 a 22:30.',
-      url: {
-        value: 'https://www.instagram.com/reel/DaG0oNQsPIQ/',
-        status: 'verified',
-        sourceIds: ['client-provided-reel-2026-11-30'],
-        checkedAt: '2026-11-30',
-      },
-      imageKey: 'ambience',
-      imageAlt: 'Mesa nocturna con bandeja de alitas crocantes y papas rústicas.',
+      id: 'video-sabor-intenso',
+      tag: 'Salsas y papas',
+      duration: '0:21',
+      title: 'Glaseados con carácter',
+      caption: 'Textura crocante, variedades picantes y ahumadas acompañadas de dips de la casa.',
+      src: '/videos/video-sabor-intenso.mp4',
+      poster: '/videos/poster-sabor-intenso.jpg',
     },
-  ] satisfies readonly SocialReelCard[],
+    {
+      id: 'video-bandeja-alitas',
+      tag: 'Para llevar',
+      duration: '0:06',
+      title: 'Bandeja Fire Wings',
+      caption:
+        'Caja lista para disfrutar con alitas glaseadas, bastones de zanahoria y apio fresco.',
+      src: '/videos/video-bandeja-alitas.mp4',
+      poster: '/videos/poster-bandeja-alitas.jpg',
+    },
+  ] satisfies readonly LocalVideoItem[],
 } as const;
 
 export const contactContent = {

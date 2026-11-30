@@ -1,124 +1,114 @@
 ---
-import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
-import Film from '@lucide/astro/icons/film';
+import Play from '@lucide/astro/icons/play';
 
-import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
-import type { SocialReelCard } from '@/domain/business';
-import {
-  buildInstagramReelEmbedUrl,
-  buildVerifiedExternalUrl,
-} from '@/features/contact/contact-link';
+import type { LocalVideoItem } from '@/domain/business';
 
 interface Props {
   heading: string;
   lead: string;
-  ctaLabel: string;
-  reelsUrl: string;
-  cards: readonly SocialReelCard[];
+  videos: readonly LocalVideoItem[];
 }
 
-const { heading, lead, ctaLabel, reelsUrl, cards } = Astro.props;
+const { heading, lead, videos } = Astro.props;
 ---
 
-<section id="comunidad" class="social-section" aria-labelledby="comunidad-heading">
+<section id="videos" class="video-section" aria-labelledby="videos-heading">
   <Container>
-    <div class="social-section__inner">
-      <div class="social-section__top" data-reveal>
-        <SectionHeading title={heading} lead={lead} headingId="comunidad-heading" surface="dark" />
-        <Button href={reelsUrl} variant="secondary" surface="dark" external>
-          <span>{ctaLabel}</span>
-          <ArrowUpRight size={18} stroke-width={2} aria-hidden="true" />
-        </Button>
+    <div class="video-section__inner">
+      <div class="video-section__top" data-reveal>
+        <SectionHeading title={heading} lead={lead} headingId="videos-heading" surface="dark" />
       </div>
 
-      <div class="social-grid">
-        {cards.map((card) => {
-          const directHref = buildVerifiedExternalUrl(card.url, ['instagram.com']) ?? reelsUrl;
-          const embedSrc = buildInstagramReelEmbedUrl(card.url);
-          return (
-            <article class="reel-frame">
-              <div class="reel-frame__head">
-                <span class="reel-frame__badge">
-                  <Film size={14} stroke-width={2} aria-hidden="true" />
-                  <span>{card.tag}</span>
+      <div class="video-grid">
+        {videos.map((item, index) => (
+          <article class="video-card" data-video-card data-reveal data-reveal-step={String(index)}>
+            <div class="video-card__stage">
+              <video
+                src={item.src}
+                poster={item.poster}
+                controls
+                playsinline
+                preload="metadata"
+                aria-label={`${item.title}: ${item.caption}`}
+                class="video-card__player"
+              />
+
+              <div class="video-card__overlay" aria-hidden="true">
+                <span class="video-card__duration">{item.duration}</span>
+              </div>
+
+              <button
+                type="button"
+                class="video-card__play"
+                data-video-play
+                aria-label={`Reproducir video: ${item.title}`}
+              >
+                <span class="video-card__play-ring">
+                  <Play size={24} stroke-width={2.2} aria-hidden="true" />
                 </span>
-                <h3 class="type-h3 reel-frame__title">{card.title}</h3>
-              </div>
+              </button>
+            </div>
 
-              {embedSrc && (
-                <div class="reel-frame__viewport">
-                  <iframe
-                    src={embedSrc}
-                    title={`Reel oficial de Fire Wings Tarija: ${card.title}`}
-                    loading="lazy"
-                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                    allowfullscreen
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    class="reel-frame__iframe"
-                  />
-                </div>
-              )}
-
-              <div class="reel-frame__foot">
-                <p class="reel-frame__caption">{card.caption}</p>
-                <a
-                  href={directHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="reel-frame__link"
-                >
-                  <span>Abrir en Instagram</span>
-                  <ArrowUpRight size={15} stroke-width={2} aria-hidden="true" />
-                </a>
-              </div>
-            </article>
-          );
-        })}
+            <div class="video-card__body">
+              <span class="video-card__tag">{item.tag}</span>
+              <h3 class="type-h3 video-card__title">{item.title}</h3>
+              <p class="video-card__caption">{item.caption}</p>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   </Container>
 </section>
 
 <style>
-  .social-section {
+  .video-section {
     padding-block: var(--section-py);
     background-color: var(--color-surface);
     border-block: 1px solid var(--color-border-subtle);
   }
 
-  .social-section__inner {
+  .video-section__inner {
     display: grid;
-    gap: var(--space-10);
+    gap: var(--space-8);
   }
 
-  .social-section__top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: var(--space-5);
-  }
-
-  .social-grid {
-    display: grid;
-    gap: var(--space-6);
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 58rem;
-    margin-inline: auto;
-    width: 100%;
-    align-items: stretch;
-  }
-
-  @media (min-width: 48rem) {
-    .social-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-8);
+  @media (min-width: 64rem) {
+    .video-section__top {
+      width: 100%;
+      max-width: 60rem;
+      margin-inline: auto;
     }
   }
 
-  .reel-frame {
+  .video-grid {
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    width: 100%;
+    max-width: 21rem;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 48rem) {
+    .video-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 42rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .video-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 60rem;
+      gap: var(--space-6);
+    }
+  }
+
+  .video-card {
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -132,98 +122,145 @@ const { heading, lead, ctaLabel, reelsUrl, cards } = Astro.props;
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .reel-frame:hover {
-      border-color: rgb(245 185 82 / 0.45);
+    .video-card:hover {
+      border-color: rgb(245 185 82 / 0.48);
       transform: translateY(-3px);
     }
   }
 
-  .reel-frame__head {
-    display: grid;
-    gap: var(--space-2);
-    padding: var(--space-4) var(--space-5);
-    border-bottom: 1px solid var(--color-border-subtle);
-    background: linear-gradient(180deg, rgb(50 12 10 / 0.45) 0%, var(--color-bg) 100%);
+  .video-card__stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 14.5;
+    background-color: var(--color-bg);
+    overflow: hidden;
   }
 
-  .reel-frame__badge {
+  .video-card__player {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    background-color: var(--color-bg);
+  }
+
+  .video-card__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgb(15 13 12 / 0.35) 0%,
+      transparent 28%,
+      transparent 70%,
+      rgb(15 13 12 / 0.65) 100%
+    );
+    transition: opacity var(--duration-disclosure) var(--ease-ui);
+  }
+
+  .video-card__duration {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background-color: rgb(15 13 12 / 0.84);
+    border: 1px solid rgb(245 185 82 / 0.45);
+    color: var(--color-text);
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Custom centered play button activates only when JS progressive enhancement runs */
+  .video-card__play {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    transition: opacity var(--duration-disclosure) var(--ease-ui);
+  }
+
+  .video-card[data-video-enhanced='true'] .video-card__play {
+    display: flex;
+  }
+
+  .video-card[data-video-state='playing'] .video-card__play,
+  .video-card[data-video-state='playing'] .video-card__overlay {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .video-card__play-ring {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-2);
-    font-size: 0.75rem;
+    justify-content: center;
+    width: 4.25rem;
+    height: 4.25rem;
+    padding-left: 0.2rem;
+    border-radius: var(--radius-pill);
+    background-color: rgb(15 13 12 / 0.82);
+    border: 2px solid rgb(245 185 82 / 0.75);
+    color: var(--color-text);
+    box-shadow: 0 12px 30px rgb(0 0 0 / 0.55);
+    transition:
+      background-color var(--duration-ui) var(--ease-ui),
+      border-color var(--duration-ui) var(--ease-ui),
+      color var(--duration-ui) var(--ease-ui),
+      transform var(--duration-ui) var(--ease-enter);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .video-card__play:hover .video-card__play-ring {
+      background-color: var(--color-accent);
+      border-color: var(--color-accent);
+      color: var(--color-on-accent);
+      transform: scale(1.08);
+    }
+  }
+
+  .video-card__body {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-4);
+    border-top: 1px solid var(--color-border-subtle);
+    background-color: var(--color-bg);
+  }
+
+  .video-card__tag {
+    font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--color-brand-gold);
   }
 
-  .reel-frame__title {
+  .video-card__title {
     margin: 0;
-    font-size: clamp(1.25rem, 1.1rem + 0.45vw, 1.5rem);
+    font-size: 1.375rem;
     color: var(--color-text);
   }
 
-  /*
-   * Instagram /embed/ renders a fixed 54px white top bar, an exact 4:5 video stage,
-   * and a ~130px white footer. Clipping the 4:5 stage cleanly eliminates all white chrome
-   * and internal vertical scrollbars across 320px-1920px viewports.
-   */
-  .reel-frame__viewport {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    background-color: var(--color-bg);
-    overflow: hidden;
-  }
-
-  .reel-frame__iframe {
-    position: absolute;
-    top: -55px;
-    left: -1px;
-    display: block;
-    width: calc(100% + 2px);
-    height: calc(100% + 220px);
-    border: 0;
-    background-color: var(--color-bg);
-  }
-
-  .reel-frame__foot {
-    display: grid;
-    gap: var(--space-2);
-    margin-top: auto;
-    padding: var(--space-4) var(--space-5);
-    border-top: 1px solid var(--color-border-subtle);
-    background-color: var(--color-bg);
-  }
-
-  .reel-frame__caption {
+  .video-card__caption {
     margin: 0;
     font-size: 0.875rem;
-    line-height: 1.45;
+    line-height: 1.48;
     color: var(--color-text-muted);
   }
 
-  .reel-frame__link {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
-    width: fit-content;
-    min-height: 2.75rem;
-    color: var(--color-brand-gold);
-    font-size: 0.875rem;
-    font-weight: 700;
-    text-decoration: underline;
-    transition: color var(--duration-ui) var(--ease-ui);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .reel-frame__link:hover {
-      color: var(--color-accent-hover);
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .reel-frame:hover {
+    .video-card:hover,
+    .video-card__play:hover .video-card__play-ring {
       transform: none;
     }
   }

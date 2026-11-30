@@ -1,20 +1,23 @@
-# ADR 0002 — Inserción embebida diferida de Reels oficiales de Instagram
+# ADR 0002 — Reproductores locales nativos de video en lugar de embeds de Instagram
 
-- **Estado:** Aceptado (actualizado `2026-11-30`)
+- **Estado:** Aceptado (reemplaza embeds de Instagram, `2026-11-30`)
 - **Fecha:** `2026-11-30`
 - **Responsable:** Arquitectura frontend
 
 ## Contexto
 
-El usuario solicitó que los Reels oficiales de `@firewingsbol` se reproduzcan directamente dentro de la página y sin mostrar los bordes blancos (cabecera, pie y barra de desplazamiento interna) del marco por defecto de Instagram. Durante las pruebas en vivo se verificó que los Reels `DYYQBRPA72q` y `DaG0oNQsPIQ` permiten reproducción directa dentro del `<iframe>`, mientras que `DL3ckfCRFx1` utiliza música comercial licenciada (`Bad Bunny · TURiSTA`) cuyo servidor de Instagram bloquea para reproducción embebida (`Ver en Instagram`).
+Los embeds `<iframe>` de Instagram imponían cabecera y pie blancos y bloqueaban la reproducción directa en página para videos con música comercial licenciada. El usuario entregó los tres archivos `.mp4` descargados localmente y solicitó reproducirlos directamente en el sitio sin enlaces a Instagram ni etiquetas artificiales.
 
 ## Decisión
 
-- Mostrar en la sección `#comunidad` únicamente los 2 Reels oficiales con reproducción embebida habilitada por Instagram (`DYYQBRPA72q` y `DaG0oNQsPIQ`), validados por `buildInstagramReelEmbedUrl`, en una grilla centrada de dos columnas con `loading="lazy"` y sin cargar `instagram.com/embed.js`.
-- Recortar limpiamente la cabecera blanca fija (`54px`), el pie blanco y cualquier barra de desplazamiento interna mediante un contenedor `aspect-ratio: 4 / 5` con `overflow: hidden` y desplazamiento exacto `top: -55px` / `height: calc(100% + 220px)`, preservando únicamente el área de video oscura dentro de la tarjeta editorial.
-- Mantener el enlace superior hacia `https://www.instagram.com/firewingsbol/reels/` y el enlace de respaldo `Abrir en Instagram` en cada tarjeta.
+- Alojar los tres videos normalizados con nombres ASCII limpios en `public/videos/` junto a sus portadas `.jpg` extraídas:
+  - `public/videos/video-amor-primera-vista.mp4` (`poster-amor-primera-vista.jpg`)
+  - `public/videos/video-sabor-intenso.mp4` (`poster-sabor-intenso.jpg`)
+  - `public/videos/video-bandeja-alitas.mp4` (`poster-bandeja-alitas.jpg`)
+- Renderizar elementos nativos `<video controls playsinline preload="metadata" poster="...">` sin reproducción automática (`autoplay` desactivado), mejorados progresivamente por `src/scripts/video-gallery.ts` con botón táctil centrado y pausa exclusiva entre videos.
+- Eliminar completamente los `<iframe>` y enlaces a Instagram dentro de `#videos`.
 
 ## Consecuencias
 
-- **Positivas:** cero bordes blancos ni scrollbars internos, reproducción real directa dentro de la página en todos los reproductores visibles, cero JS de terceros en carga inicial y protección de LCP.
-- **Compromisos:** cualquier futuro Reel que use audio comercial restringido por derechos de autor en Instagram deberá quedar como enlace externo o entregarse en archivo `.mp4` propio del negocio.
+- **Positivas:** cero dependencias o marcos blancos de terceros, los tres videos se reproducen directamente en página con sonido al pulsar reproducir, carga inicial ligera (`preload="metadata"` + portadas JPG) y funcionamiento garantizado sin JavaScript.
+- **Compromisos:** los archivos `.mp4` se versionan en `public/videos/` (`~5.2 MB` en total); si se agregan videos mayores en el futuro, considerar compresión H.264/AV1 o alojamiento en CDN de medios.
