@@ -11,7 +11,7 @@ interface Props {
 }
 
 const { href, size = 'sm', tagline = 'Sabor intenso', includeHomeHint = false } = Astro.props;
-const px = size === 'md' ? 52 : 44;
+const px = size === 'md' ? 76 : 64;
 ---
 
 {href ? (
@@ -55,42 +55,83 @@ const px = size === 'md' ? 52 : 44;
     display: inline-flex;
     align-items: center;
     gap: var(--space-3);
-    min-height: 2.75rem;
+    min-height: 3.5rem;
     text-decoration: none;
     color: var(--color-text);
   }
 
   .brand-lockup__emblem {
     flex-shrink: 0;
+    width: 3.5rem;
+    height: 3.5rem;
     border-radius: var(--radius-pill);
-    border: 1px solid rgb(245 185 82 / 0.45);
-    box-shadow: 0 4px 14px rgb(0 0 0 / 0.4);
+    border: 1.5px solid rgb(245 185 82 / 0.55);
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.48);
+    transition:
+      transform var(--duration-ui) var(--ease-enter),
+      border-color var(--duration-ui) var(--ease-ui);
+  }
+
+  @media (min-width: 64rem) {
+    .brand-lockup--sm .brand-lockup__emblem {
+      width: 4rem;
+      height: 4rem;
+    }
+  }
+
+  .brand-lockup--md .brand-lockup__emblem {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a.brand-lockup:hover .brand-lockup__emblem {
+      transform: scale(1.05);
+      border-color: var(--color-brand-gold);
+    }
   }
 
   .brand-lockup__text {
     display: grid;
-    gap: 0.125rem;
+    gap: 0.15rem;
   }
 
   .brand-lockup__word {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: 1.5rem;
+    font-size: 1.75rem;
     letter-spacing: 0.03em;
-    line-height: 0.95;
+    line-height: 0.94;
     color: var(--color-text);
   }
 
+  @media (min-width: 64rem) {
+    .brand-lockup--sm .brand-lockup__word {
+      font-size: 1.95rem;
+    }
+  }
+
   .brand-lockup--md .brand-lockup__word {
-    font-size: 1.75rem;
+    font-size: 2.125rem;
   }
 
   .brand-lockup__tagline {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-brand-gold);
     line-height: 1.1;
+  }
+
+  @media (max-width: 24rem) {
+    .brand-lockup__word {
+      font-size: 1.5rem;
+    }
+
+    .brand-lockup__tagline {
+      font-size: 0.6875rem;
+      letter-spacing: 0.08em;
+    }
   }
 </style>

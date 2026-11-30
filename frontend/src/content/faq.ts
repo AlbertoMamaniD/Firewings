@@ -1,9 +1,8 @@
 import type { FaqItem } from '@/domain/business';
 
 export const faqSectionContent = {
-  eyebrow: 'Preguntas frecuentes',
-  heading: 'Todo lo que necesitás saber antes de pedir.',
-  lead: 'Información directa sobre nuestra ubicación en Tarija, horario habitual y cómo consultar la carta vigente.',
+  heading: 'Preguntas frecuentes antes de hacer tu pedido.',
+  lead: 'Respuestas claras sobre nuestra ubicación en Green Plaza, horarios, sabores y pedidos por WhatsApp.',
 } as const;
 
 export const faqItems: readonly FaqItem[] = [
@@ -11,24 +10,24 @@ export const faqItems: readonly FaqItem[] = [
     id: 'faq-ubicacion',
     question: '¿Dónde queda Fire Wings en Tarija?',
     answer:
-      "Estamos ubicados en Green Plaza (Mini Golf & Food), sobre Calle Bolívar entre O'Connor y Junín, en Tarija, Bolivia. Podés abrir la ruta directa desde el enlace de Google Maps en la sección de ubicación.",
+      "Estamos en Green Plaza (Mini Golf & Food), sobre Calle Bolívar entre O'Connor y Junín, en el centro de Tarija. Podés abrir la ubicación exacta con el botón de Google Maps en la sección de ubicación.",
   },
   {
     id: 'faq-horario',
     question: '¿En qué horario atienden?',
     answer:
-      'Nuestro horario publicado es de 17:30 a 22:30 (hora de Bolivia). Te recomendamos escribir por WhatsApp al 64301298 o revisar @firewingsbol en Instagram para confirmar días especiales o disponibilidad del día.',
+      'Nuestro horario de atención es de 17:30 a 22:30 (hora de Bolivia). Para feriados o días especiales podés escribirnos directo al WhatsApp 64301298.',
   },
   {
-    id: 'faq-pedido-whatsapp',
-    question: '¿Cómo hago un pedido para llevar o delivery?',
+    id: 'faq-sabores',
+    question: '¿Qué sabores de alitas preparan?',
     answer:
-      'Tocá cualquier botón de «Pedir por WhatsApp» para abrir conversación directa al +591 64301298. Allí te pasamos la carta del día, elegís porciones y salsas, y coordinás recojo en Green Plaza o entrega.',
+      'Trabajamos cinco sabores principales: Clásicas, Lemon Pepper, Lemon Pepper Picante, Barbacoa y Barbacoa Picante. Al pedir por WhatsApp te confirmamos al instante las salsas disponibles del día.',
   },
   {
-    id: 'faq-promos-y-salsas',
-    question: '¿Dónde veo los precios y promociones vigentes hoy?',
+    id: 'faq-precios-guia',
+    question: '¿Cómo consulto precios vigentes y promociones del día?',
     answer:
-      'Las promociones por tiempo limitado se publican en @firewingsbol en Instagram y la carta con precios vigentes en bolivianos (Bs) se confirma al instante por WhatsApp antes de preparar tu pedido.',
+      'Los precios mostrados en la carta son referenciales en bolivianos (Bs 20, Bs 30 y Bs 40 según porción). Al escribirnos al WhatsApp 64301298 te confirmamos precios vigentes y promociones activas antes de preparar tu pedido.',
   },
 ];

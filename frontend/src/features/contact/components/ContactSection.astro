@@ -9,12 +9,10 @@ import firewingsEmblem from '@/assets/brand/firewings-emblem.png';
 import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
-import type { BusinessProfile, SiteMode } from '@/domain/business';
+import type { BusinessProfile } from '@/domain/business';
 import { isVerified } from '@/domain/validation';
 
 interface Props {
-  mode: SiteMode;
-  eyebrow: string;
   heading: string;
   lead: string;
   profile: BusinessProfile;
@@ -23,22 +21,10 @@ interface Props {
   mapsUrl: string | null;
   cardTitle: string;
   cardSubtitle: string;
-  previewFootnote: string;
 }
 
-const {
-  mode,
-  eyebrow,
-  heading,
-  lead,
-  profile,
-  whatsappUrl,
-  instagramUrl,
-  mapsUrl,
-  cardTitle,
-  cardSubtitle,
-  previewFootnote,
-} = Astro.props;
+const { heading, lead, profile, whatsappUrl, instagramUrl, mapsUrl, cardTitle, cardSubtitle } =
+  Astro.props;
 
 const verifiedAddress = isVerified(profile.address) ? profile.address.value : null;
 const verifiedHours = isVerified(profile.hours) ? profile.hours.value : null;
@@ -49,13 +35,7 @@ const verifiedPhone = isVerified(profile.whatsapp) ? profile.whatsapp.value : nu
   <Container>
     <div class="contact-section__grid">
       <div class="contact-section__main">
-        <SectionHeading
-          eyebrow={eyebrow}
-          title={heading}
-          lead={lead}
-          headingId="ubicacion-heading"
-          surface="dark"
-        />
+        <SectionHeading title={heading} lead={lead} headingId="ubicacion-heading" surface="dark" />
 
         <dl class="contact-details">
           <div class="contact-detail">
@@ -76,7 +56,7 @@ const verifiedPhone = isVerified(profile.whatsapp) ? profile.whatsapp.value : nu
                   rel="noopener noreferrer"
                   class="contact-inline-link"
                 >
-                  <span>Abrir ubicación en Google Maps</span>
+                  <span>Abrir ubicación exacta en Google Maps</span>
                   <ArrowUpRight size={15} stroke-width={2} aria-hidden="true" />
                 </a>
               )}
@@ -125,15 +105,14 @@ const verifiedPhone = isVerified(profile.whatsapp) ? profile.whatsapp.value : nu
           <Image
             src={firewingsEmblem}
             alt="Emblema oficial de Fire Wings Tarija"
-            width={96}
-            height={96}
+            width={116}
+            height={116}
             loading="eager"
             decoding="async"
             class="brand-card__emblem"
           />
         </div>
 
-        <p class="type-eyebrow brand-card__eyebrow">Alitas con sabor intenso</p>
         <h3 id="brand-card-title" class="type-h3 brand-card__title">
           {cardTitle}
         </h3>
@@ -154,8 +133,6 @@ const verifiedPhone = isVerified(profile.whatsapp) ? profile.whatsapp.value : nu
             </Button>
           )}
         </div>
-
-        {mode === 'preview' && <p class="type-caption brand-card__note">{previewFootnote}</p>}
       </aside>
     </div>
   </Container>
@@ -253,7 +230,6 @@ const verifiedPhone = isVerified(profile.whatsapp) ? profile.whatsapp.value : nu
     font-size: 0.9375rem;
     font-weight: 600;
     text-decoration: underline;
-    text-underline-offset: 0.25rem;
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -284,12 +260,12 @@ const verifiedPhone = isVerified(profile.whatsapp) ? profile.whatsapp.value : nu
 
   .brand-card__emblem-wrap {
     display: inline-flex;
-    width: 6rem;
-    height: 6rem;
+    width: 7.25rem;
+    height: 7.25rem;
     border-radius: var(--radius-pill);
     padding: 0.25rem;
     background-color: rgb(15 13 12 / 0.72);
-    border: 1px solid rgb(245 185 82 / 0.55);
+    border: 1.5px solid rgb(245 185 82 / 0.6);
   }
 
   .brand-card__emblem {
@@ -297,11 +273,6 @@ const verifiedPhone = isVerified(profile.whatsapp) ? profile.whatsapp.value : nu
     height: 100%;
     border-radius: var(--radius-pill);
     object-fit: cover;
-  }
-
-  .brand-card__eyebrow {
-    margin: 0;
-    color: var(--color-brand-gold);
   }
 
   .brand-card__title {
@@ -318,12 +289,5 @@ const verifiedPhone = isVerified(profile.whatsapp) ? profile.whatsapp.value : nu
     display: grid;
     gap: var(--space-3);
     padding-top: var(--space-2);
-  }
-
-  .brand-card__note {
-    margin: var(--space-2) 0 0;
-    padding-top: var(--space-4);
-    border-top: 1px solid var(--color-border-subtle);
-    color: var(--color-text-muted);
   }
 </style>

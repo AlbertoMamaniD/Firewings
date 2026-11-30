@@ -36,6 +36,8 @@ const target = external ? '_blank' : undefined;
 
 <style>
   .ui-btn {
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -55,7 +57,12 @@ const target = external ? '_blank' : undefined;
       background-color var(--duration-ui) var(--ease-ui),
       border-color var(--duration-ui) var(--ease-ui),
       color var(--duration-ui) var(--ease-ui),
+      box-shadow var(--duration-ui) var(--ease-ui),
       transform var(--duration-press) var(--ease-ui);
+  }
+
+  .ui-btn :global(svg) {
+    transition: transform var(--duration-ui) var(--ease-enter);
   }
 
   @media (min-width: 64rem) {
@@ -70,6 +77,21 @@ const target = external ? '_blank' : undefined;
     background-color: var(--color-accent);
     color: var(--color-on-accent);
     border-color: var(--color-accent);
+  }
+
+  .ui-btn--primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 20%,
+      rgb(255 255 255 / 0.28) 50%,
+      transparent 80%
+    );
+    transform: translateX(-120%);
+    transition: transform 480ms var(--ease-enter);
+    pointer-events: none;
   }
 
   .ui-btn--secondary.ui-btn--dark {
@@ -100,7 +122,12 @@ const target = external ? '_blank' : undefined;
     .ui-btn--primary:hover {
       background-color: var(--color-accent-hover);
       border-color: var(--color-accent-hover);
+      box-shadow: 0 10px 24px rgb(255 105 61 / 0.26);
       transform: translateY(-1px);
+    }
+
+    .ui-btn--primary:hover::after {
+      transform: translateX(120%);
     }
 
     .ui-btn--secondary.ui-btn--dark:hover {
@@ -122,9 +149,25 @@ const target = external ? '_blank' : undefined;
     .ui-btn--ghost.ui-btn--light:hover {
       color: var(--color-accent-ink);
     }
+
+    .ui-btn:hover :global(svg) {
+      transform: translate(2px, -1px);
+    }
   }
 
   .ui-btn:active {
     transform: scale(0.985);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-btn--primary::after {
+      display: none;
+    }
+
+    .ui-btn:hover,
+    .ui-btn:active,
+    .ui-btn:hover :global(svg) {
+      transform: none;
+    }
   }
 </style>

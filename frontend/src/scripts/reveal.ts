@@ -1,4 +1,6 @@
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+const STAGGER_STEP_MS = 65;
+const MAX_STAGGER_INDEX = 3;
 
 export function initReveal(): () => void {
   const elements = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
@@ -21,6 +23,11 @@ export function initReveal(): () => void {
     const rect = el.getBoundingClientRect();
     // Never hide above-the-fold content to protect LCP and instant readability
     if (rect.top > foldThreshold) {
+      const rawStep = Number.parseInt(el.dataset.revealStep ?? '0', 10);
+      if (Number.isFinite(rawStep) && rawStep > 0) {
+        const clampedStep = Math.min(rawStep, MAX_STAGGER_INDEX);
+        el.style.setProperty('--reveal-delay', `${clampedStep * STAGGER_STEP_MS}ms`);
+      }
       el.dataset.reveal = 'pending';
       targetsToObserve.push(el);
     } else {
@@ -36,6 +43,7 @@ export function initReveal(): () => void {
 
   const revealAll = (): void => {
     for (const el of targetsToObserve) {
+      el.style.removeProperty('--reveal-delay');
       el.dataset.reveal = 'visible';
     }
   };
@@ -50,8 +58,8 @@ export function initReveal(): () => void {
       }
     },
     {
-      threshold: 0.12,
-      rootMargin: '0px 0px -32px 0px',
+      threshold: 0.1,
+      rootMargin: '0px 0px -24px 0px',
     },
   );
 

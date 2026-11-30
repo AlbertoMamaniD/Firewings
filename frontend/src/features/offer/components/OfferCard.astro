@@ -2,73 +2,79 @@
 import type { ImageMetadata } from 'astro';
 import { Picture } from 'astro:assets';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
-import Check from '@lucide/astro/icons/check';
 
-import type { OfferItem } from '@/domain/business';
+import type { OfferItem, SiteMode } from '@/domain/business';
 import { formatBobPrice, isVerified } from '@/domain/validation';
 
 interface Props {
   item: OfferItem;
   image: ImageMetadata;
+  mode: SiteMode;
   orderHref: string | null;
+  staggerStep?: number;
 }
 
-const { item, image, orderHref } = Astro.props;
-const formattedPrice = isVerified(item.priceBobCents)
+const { item, image, mode, orderHref, staggerStep = 0 } = Astro.props;
+
+const verifiedPrice = isVerified(item.priceBobCents)
   ? formatBobPrice(item.priceBobCents.value)
   : null;
+
+const guidePrice =
+  !verifiedPrice &&
+  mode === 'preview' &&
+  item.priceBobCents.status === 'outdated' &&
+  item.priceBobCents.value !== null
+    ? formatBobPrice(item.priceBobCents.value)
+    : null;
 ---
 
-<article class="offer-card" data-reveal>
+<article class="offer-card" data-reveal data-reveal-step={String(staggerStep)}>
   <div class="offer-card__media">
     <Picture
       src={image}
       alt={item.imageAlt}
       formats={['avif', 'webp']}
       widths={[320, 480, 640, 800]}
-      sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+      sizes="(max-width: 767px) 100vw, 48vw"
       loading="lazy"
       decoding="async"
       class="offer-card__img"
     />
-    {item.isConceptualImage && <span class="offer-card__tag">Imagen conceptual</span>}
+    <span class="offer-card__portion">{item.portionTag}</span>
   </div>
 
   <div class="offer-card__body">
-    <p class="type-eyebrow offer-card__eyebrow">{item.eyebrow}</p>
-    <h3 class="type-h3 offer-card__title">{item.title}</h3>
+    <div class="offer-card__header">
+      <h3 class="type-h3 offer-card__title">{item.title}</h3>
+      {verifiedPrice ? (
+        <span class="offer-card__price">{verifiedPrice}</span>
+      ) : guidePrice ? (
+        <div class="offer-card__guide-price">
+          <span class="offer-card__price">{guidePrice}</span>
+          <span class="offer-card__guide-label">Referencial</span>
+        </div>
+      ) : (
+        <span class="offer-card__guide-label">Según promo vigente</span>
+      )}
+    </div>
+
     <p class="type-body offer-card__summary">{item.summary}</p>
 
-    <ul class="offer-card__chips" aria-label="Componentes incluidos">
+    <ul class="offer-card__chips" aria-label="Incluye">
       {item.components.map((chip) => (
         <li class="offer-card__chip">{chip}</li>
       ))}
     </ul>
 
-    <ul class="offer-card__list">
-      {item.highlights.map((highlight) => (
-        <li class="offer-card__list-item">
-          <Check size={16} stroke-width={2} aria-hidden="true" class="offer-card__check" />
-          <span>{highlight}</span>
-        </li>
-      ))}
-    </ul>
-
     <div class="offer-card__footer">
-      {formattedPrice ? (
-        <div class="offer-card__price-row">
-          <span class="offer-card__price-label">Precio</span>
-          <span class="offer-card__price-value">{formattedPrice}</span>
-        </div>
-      ) : (
-        <p class="offer-card__price-note">Precios y salsas del día por WhatsApp</p>
-      )}
-
-      {orderHref && (
+      {orderHref ? (
         <a href={orderHref} target="_blank" rel="noopener noreferrer" class="offer-card__cta">
-          <span>Consultar por WhatsApp</span>
-          <ArrowUpRight size={16} stroke-width={2} aria-hidden="true" />
+          <span>Pedir por WhatsApp</span>
+          <ArrowUpRight size={16} stroke-width={2} aria-hidden="true" class="offer-card__arrow" />
         </a>
+      ) : (
+        <span class="offer-card__guide-label">Confirmar disponibilidad en el local</span>
       )}
     </div>
   </div>
@@ -82,19 +88,28 @@ const formattedPrice = isVerified(item.priceBobCents)
     border-radius: var(--radius-md);
     border: 1px solid var(--color-border-subtle);
     background-color: var(--color-surface);
-    transition: border-color var(--duration-ui) var(--ease-ui);
+    transition:
+      border-color var(--duration-ui) var(--ease-ui),
+      transform var(--duration-ui) var(--ease-enter),
+      box-shadow var(--duration-ui) var(--ease-ui);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .offer-card:hover {
-      border-color: var(--color-border);
+      border-color: rgb(245 185 82 / 0.48);
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px rgb(0 0 0 / 0.34);
+    }
+
+    .offer-card:hover .offer-card__img {
+      transform: scale(1.045);
     }
   }
 
   .offer-card__media {
     position: relative;
     overflow: hidden;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
     background-color: var(--color-surface-elevated);
   }
 
@@ -106,23 +121,19 @@ const formattedPrice = isVerified(item.priceBobCents)
     transition: transform var(--duration-media) var(--ease-enter);
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    .offer-card:hover .offer-card__img {
-      transform: scale(1.03);
-    }
-  }
-
-  .offer-card__tag {
+  .offer-card__portion {
     position: absolute;
+    top: var(--space-3);
     left: var(--space-3);
-    bottom: var(--space-3);
-    padding: 0.2rem 0.625rem;
-    border-radius: var(--radius-pill);
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-sm);
     background-color: rgb(15 13 12 / 0.88);
-    border: 1px solid var(--color-border);
-    color: var(--color-text);
+    border: 1px solid rgb(245 185 82 / 0.45);
+    color: var(--color-brand-gold);
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
 
   .offer-card__body {
@@ -139,14 +150,38 @@ const formattedPrice = isVerified(item.priceBobCents)
     }
   }
 
-  .offer-card__eyebrow {
-    margin: 0;
-    color: var(--color-brand-gold);
+  .offer-card__header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-4);
   }
 
   .offer-card__title {
     margin: 0;
     color: var(--color-text);
+  }
+
+  .offer-card__guide-price {
+    display: grid;
+    justify-items: end;
+    gap: 0.1rem;
+  }
+
+  .offer-card__price {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.75rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-brand-gold);
+  }
+
+  .offer-card__guide-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
   }
 
   .offer-card__summary {
@@ -164,7 +199,7 @@ const formattedPrice = isVerified(item.priceBobCents)
   }
 
   .offer-card__chip {
-    padding: 0.2rem 0.625rem;
+    padding: 0.25rem 0.65rem;
     border-radius: var(--radius-sm);
     background-color: var(--color-surface-elevated);
     border: 1px solid var(--color-border-subtle);
@@ -173,69 +208,18 @@ const formattedPrice = isVerified(item.priceBobCents)
     font-weight: 500;
   }
 
-  .offer-card__list {
-    display: grid;
-    gap: var(--space-2);
-    list-style: none;
-    margin: var(--space-2) 0 0;
-    padding: 0;
-  }
-
-  .offer-card__list-item {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-2);
-    font-size: 0.9375rem;
-    line-height: 1.5;
-    color: var(--color-text-muted);
-  }
-
-  .offer-card__check {
-    flex-shrink: 0;
-    margin-top: 0.25rem;
-    color: var(--color-accent);
-  }
-
   .offer-card__footer {
-    display: grid;
-    gap: var(--space-3);
     margin-top: auto;
     padding-top: var(--space-4);
     border-top: 1px solid var(--color-border-subtle);
-  }
-
-  .offer-card__price-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-  }
-
-  .offer-card__price-label {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-  }
-
-  .offer-card__price-value {
-    font-size: 1rem;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    color: var(--color-text);
-  }
-
-  .offer-card__price-note {
-    margin: 0;
-    font-size: 0.8125rem;
-    color: var(--color-text-muted);
   }
 
   .offer-card__cta {
     display: inline-flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 2.75rem;
+    width: 100%;
+    min-height: 2.875rem;
     padding: 0.5rem 0.875rem;
     border-radius: var(--radius-sm);
     border: 1px solid var(--color-border);
@@ -250,11 +234,27 @@ const formattedPrice = isVerified(item.priceBobCents)
       color var(--duration-ui) var(--ease-ui);
   }
 
+  .offer-card__arrow {
+    transition: transform var(--duration-ui) var(--ease-enter);
+  }
+
   @media (hover: hover) and (pointer: fine) {
     .offer-card__cta:hover {
       background-color: var(--color-accent);
       border-color: var(--color-accent);
       color: var(--color-on-accent);
+    }
+
+    .offer-card__cta:hover .offer-card__arrow {
+      transform: translate(3px, -2px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .offer-card:hover,
+    .offer-card:hover .offer-card__img,
+    .offer-card__cta:hover .offer-card__arrow {
+      transform: none;
     }
   }
 </style>

@@ -1,29 +1,42 @@
 ---
 import type { ImageMetadata } from 'astro';
+import Flame from '@lucide/astro/icons/flame';
 
+import lemonPepperImage from '@/assets/images/lemon-pepper-wings-concept.jpg';
 import comboImage from '@/assets/images/offer-combo-concept.jpg';
-import friesImage from '@/assets/images/offer-fries-concept.jpg';
 import wingsImage from '@/assets/images/offer-wings-concept.jpg';
+import tenWingsImage from '@/assets/images/ten-wings-platter-concept.jpg';
 import Container from '@/components/ui/Container.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
-import type { OfferImageKey, OfferItem, VerifiedField } from '@/domain/business';
+import type {
+  OfferImageKey,
+  OfferItem,
+  SiteMode,
+  VerifiedField,
+  WingFlavor,
+} from '@/domain/business';
 import { buildWhatsAppUrl } from '@/features/contact/contact-link';
 
 import OfferCard from './OfferCard.astro';
 
 interface Props {
-  eyebrow: string;
+  mode: SiteMode;
   heading: string;
   lead: string;
   items: readonly OfferItem[];
+  flavorsTitle: string;
+  flavorsNote: string;
+  flavors: readonly WingFlavor[];
   whatsappField: VerifiedField<string>;
 }
 
-const { eyebrow, heading, lead, items, whatsappField } = Astro.props;
+const { mode, heading, lead, items, flavorsTitle, flavorsNote, flavors, whatsappField } =
+  Astro.props;
 
 const imageMap: Record<OfferImageKey, ImageMetadata> = {
   wings: wingsImage,
-  fries: friesImage,
+  'lemon-pepper': lemonPepperImage,
+  'ten-wings': tenWingsImage,
   combo: comboImage,
 };
 ---
@@ -31,22 +44,42 @@ const imageMap: Record<OfferImageKey, ImageMetadata> = {
 <section id="carta" class="offer-section" aria-labelledby="carta-heading">
   <Container>
     <div class="offer-section__inner">
-      <SectionHeading
-        eyebrow={eyebrow}
-        title={heading}
-        lead={lead}
-        headingId="carta-heading"
-        surface="dark"
-      />
+      <SectionHeading title={heading} lead={lead} headingId="carta-heading" surface="dark" />
 
       <div class="offer-grid">
-        {items.map((item) => (
+        {items.map((item, index) => (
           <OfferCard
             item={item}
             image={imageMap[item.imageKey]}
+            mode={mode}
+            staggerStep={index}
             orderHref={buildWhatsAppUrl(whatsappField, undefined, item.whatsappQuery)}
           />
         ))}
+      </div>
+
+      <div class="flavors-ledger" data-reveal aria-labelledby="flavors-heading">
+        <div class="flavors-ledger__header">
+          <div class="flavors-ledger__title-group">
+            <Flame size={22} stroke-width={2} aria-hidden="true" class="flavors-ledger__icon" />
+            <h3 id="flavors-heading" class="type-h3 flavors-ledger__title">
+              {flavorsTitle}
+            </h3>
+          </div>
+          <p class="type-caption flavors-ledger__note">{flavorsNote}</p>
+        </div>
+
+        <ul class="flavors-ledger__list">
+          {flavors.map((flavor) => (
+            <li class="flavors-ledger__item">
+              <div class="flavors-ledger__top">
+                <span class="flavors-ledger__name">{flavor.name}</span>
+                <span class="flavors-ledger__badge">{flavor.intensity}</span>
+              </div>
+              <p class="flavors-ledger__profile">{flavor.profile}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   </Container>
@@ -72,13 +105,128 @@ const imageMap: Record<OfferImageKey, ImageMetadata> = {
   @media (min-width: 48rem) {
     .offer-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6);
+    }
+  }
+
+  .flavors-ledger {
+    display: grid;
+    gap: var(--space-6);
+    padding: var(--space-6);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border-subtle);
+    background: linear-gradient(180deg, rgb(50 12 10 / 0.45) 0%, var(--color-surface) 100%);
+  }
+
+  @media (min-width: 64rem) {
+    .flavors-ledger {
+      padding: var(--space-8);
+    }
+  }
+
+  .flavors-ledger__header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-6);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .flavors-ledger__title-group {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .flavors-ledger__icon {
+    color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  .flavors-ledger__title {
+    margin: 0;
+    color: var(--color-text);
+  }
+
+  .flavors-ledger__note {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .flavors-ledger__list {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: minmax(0, 1fr);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (min-width: 48rem) {
+    .flavors-ledger__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4) var(--space-6);
     }
   }
 
   @media (min-width: 64rem) {
-    .offer-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-6);
+    .flavors-ledger__list {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-4);
     }
+  }
+
+  .flavors-ledger__item {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    transition:
+      background-color var(--duration-ui) var(--ease-ui),
+      border-color var(--duration-ui) var(--ease-ui);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .flavors-ledger__item:hover {
+      background-color: rgb(36 30 27 / 0.72);
+      border-color: rgb(245 185 82 / 0.3);
+    }
+  }
+
+  .flavors-ledger__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .flavors-ledger__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.3125rem;
+    line-height: 1.1;
+    color: var(--color-text);
+  }
+
+  .flavors-ledger__badge {
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-elevated);
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-brand-gold);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .flavors-ledger__profile {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-text-muted);
   }
 </style>

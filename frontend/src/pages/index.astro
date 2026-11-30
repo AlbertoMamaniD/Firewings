@@ -7,12 +7,12 @@ import {
   businessProfile,
   contactContent,
   heroContent,
-  previewBannerContent,
   signatureFeatures,
+  socialShowcaseContent,
 } from '@/content/business';
 import { faqItems, faqSectionContent } from '@/content/faq';
 import { primaryNavigation } from '@/content/navigation';
-import { offerItems, offerSectionContent } from '@/content/offers';
+import { offerItems, offerSectionContent, wingFlavors } from '@/content/offers';
 import { assertReleaseGate, isVerified } from '@/domain/validation';
 import ContactSection from '@/features/contact/components/ContactSection.astro';
 import { buildVerifiedExternalUrl, buildWhatsAppUrl } from '@/features/contact/contact-link';
@@ -21,6 +21,7 @@ import BrandStory from '@/features/home/components/BrandStory.astro';
 import Hero from '@/features/home/components/Hero.astro';
 import SignatureStrip from '@/features/home/components/SignatureStrip.astro';
 import OfferSection from '@/features/offer/components/OfferSection.astro';
+import SocialShowcase from '@/features/social/components/SocialShowcase.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { buildLocalBusinessJsonLd, buildPageMetadata } from '@/lib/seo';
 
@@ -33,6 +34,9 @@ assertReleaseGate({
 
 const whatsappUrl = buildWhatsAppUrl(businessProfile.whatsapp, businessProfile.whatsappPrefillText);
 const instagramUrl = buildVerifiedExternalUrl(businessProfile.instagram, ['instagram.com']);
+const instagramReelsUrl = buildVerifiedExternalUrl(businessProfile.instagramReelsUrl, [
+  'instagram.com',
+]);
 const mapsUrl = buildVerifiedExternalUrl(businessProfile.mapsUrl, [
   'google.com',
   'maps.app.goo.gl',
@@ -51,10 +55,7 @@ const metadata = buildPageMetadata({
   mode: siteConfig.mode,
   siteUrl: siteConfig.siteUrl,
   pathname: '/',
-  title:
-    siteConfig.mode === 'preview'
-      ? 'Fire Wings Tarija — Alitas con sabor intenso (Propuesta)'
-      : 'Fire Wings Tarija — Alitas con sabor intenso en Green Plaza',
+  title: 'Fire Wings Tarija — Alitas con sabor intenso en Green Plaza',
   description:
     "Alitas con sabor intenso en Tarija, Bolivia. Visitanos en Green Plaza (Calle Bolívar entre O'Connor y Junín) de 17:30 a 22:30 o pedí directo por WhatsApp al 64301298.",
 });
@@ -64,9 +65,6 @@ const jsonLd = buildLocalBusinessJsonLd(businessProfile, siteConfig.siteUrl, sit
 
 <BaseLayout metadata={metadata} lang={siteConfig.lang} jsonLd={jsonLd}>
   <Header
-    mode={siteConfig.mode}
-    previewBannerLabel={previewBannerContent.label}
-    previewBannerDetail={previewBannerContent.detail}
     navigation={primaryNavigation}
     ctaLabel={primaryCtaLabel}
     ctaHref={primaryCtaHref}
@@ -75,8 +73,7 @@ const jsonLd = buildLocalBusinessJsonLd(businessProfile, siteConfig.siteUrl, sit
 
   <main id="contenido-principal">
     <Hero
-      mode={siteConfig.mode}
-      eyebrow={heroContent.eyebrow}
+      locationBadge={heroContent.locationBadge}
       headline={heroContent.headline}
       lead={heroContent.lead}
       primaryCtaLabel={primaryCtaLabel}
@@ -85,7 +82,6 @@ const jsonLd = buildLocalBusinessJsonLd(businessProfile, siteConfig.siteUrl, sit
       secondaryCtaLabel={heroContent.secondaryCta}
       secondaryCtaHref="#carta"
       imageAlt={heroContent.heroImageAlt}
-      imageCaption={heroContent.heroImageCaption}
       addressShort="Green Plaza · C/ Bolívar"
       hoursShort="17:30 a 22:30"
       phoneDisplay="WhatsApp 64301298"
@@ -94,23 +90,35 @@ const jsonLd = buildLocalBusinessJsonLd(businessProfile, siteConfig.siteUrl, sit
     <SignatureStrip features={signatureFeatures} />
 
     <OfferSection
-      eyebrow={offerSectionContent.eyebrow}
+      mode={siteConfig.mode}
       heading={offerSectionContent.heading}
       lead={offerSectionContent.lead}
       items={offerItems}
+      flavorsTitle={offerSectionContent.flavorsTitle}
+      flavorsNote={offerSectionContent.flavorsNote}
+      flavors={wingFlavors}
       whatsappField={businessProfile.whatsapp}
     />
 
     <BrandStory
-      eyebrow={brandStoryContent.eyebrow}
       heading={brandStoryContent.heading}
       lead={brandStoryContent.lead}
+      ambienceImageAlt={brandStoryContent.ambienceImageAlt}
+      mapsUrl={mapsUrl}
       pillars={brandStoryContent.pillars}
     />
 
+    {instagramReelsUrl && (
+      <SocialShowcase
+        heading={socialShowcaseContent.heading}
+        lead={socialShowcaseContent.lead}
+        ctaLabel={socialShowcaseContent.ctaLabel}
+        reelsUrl={instagramReelsUrl}
+        cards={socialShowcaseContent.cards}
+      />
+    )}
+
     <ContactSection
-      mode={siteConfig.mode}
-      eyebrow={contactContent.eyebrow}
       heading={contactContent.heading}
       lead={contactContent.lead}
       profile={businessProfile}
@@ -119,11 +127,9 @@ const jsonLd = buildLocalBusinessJsonLd(businessProfile, siteConfig.siteUrl, sit
       mapsUrl={mapsUrl}
       cardTitle={contactContent.cardTitle}
       cardSubtitle={contactContent.cardSubtitle}
-      previewFootnote={contactContent.previewFootnote}
     />
 
     <FaqSection
-      eyebrow={faqSectionContent.eyebrow}
       heading={faqSectionContent.heading}
       lead={faqSectionContent.lead}
       items={faqItems}
@@ -137,7 +143,7 @@ const jsonLd = buildLocalBusinessJsonLd(businessProfile, siteConfig.siteUrl, sit
     hoursLabel={verifiedHours}
     whatsappUrl={whatsappUrl}
     instagramUrl={instagramUrl}
-    mode={siteConfig.mode}
+    mapsUrl={mapsUrl}
     navigation={primaryNavigation}
   />
 </BaseLayout>

@@ -6,7 +6,7 @@ import Header from '@/components/layout/Header.astro';
 import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
 import { siteConfig } from '@/config/site';
-import { businessProfile, previewBannerContent } from '@/content/business';
+import { businessProfile } from '@/content/business';
 import { primaryNavigation } from '@/content/navigation';
 import { isVerified } from '@/domain/validation';
 import { buildVerifiedExternalUrl, buildWhatsAppUrl } from '@/features/contact/contact-link';
@@ -28,6 +28,10 @@ const rootNavigation = primaryNavigation.map((item) => ({
 
 const whatsappUrl = buildWhatsAppUrl(businessProfile.whatsapp, businessProfile.whatsappPrefillText);
 const instagramUrl = buildVerifiedExternalUrl(businessProfile.instagram, ['instagram.com']);
+const mapsUrl = buildVerifiedExternalUrl(businessProfile.mapsUrl, [
+  'google.com',
+  'maps.app.goo.gl',
+]);
 const verifiedAddress = isVerified(businessProfile.address) ? businessProfile.address.value : null;
 const verifiedHours = isVerified(businessProfile.hours)
   ? (businessProfile.hours.value[0] ?? null)
@@ -35,14 +39,7 @@ const verifiedHours = isVerified(businessProfile.hours)
 ---
 
 <BaseLayout metadata={metadata} lang={siteConfig.lang}>
-  <Header
-    mode={siteConfig.mode}
-    previewBannerLabel={previewBannerContent.label}
-    previewBannerDetail={previewBannerContent.detail}
-    navigation={rootNavigation}
-    ctaLabel="Volver al inicio"
-    ctaHref="/"
-  />
+  <Header navigation={rootNavigation} ctaLabel="Volver al inicio" ctaHref="/" />
 
   <main id="contenido-principal" class="not-found">
     <Container>
@@ -69,7 +66,7 @@ const verifiedHours = isVerified(businessProfile.hours)
     hoursLabel={verifiedHours}
     whatsappUrl={whatsappUrl}
     instagramUrl={instagramUrl}
-    mode={siteConfig.mode}
+    mapsUrl={mapsUrl}
     navigation={rootNavigation}
   />
 </BaseLayout>

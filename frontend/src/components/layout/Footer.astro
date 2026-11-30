@@ -3,7 +3,7 @@ import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 
 import BrandMark from '@/components/ui/BrandMark.astro';
 import Container from '@/components/ui/Container.astro';
-import type { NavItem, SiteMode } from '@/domain/business';
+import type { NavItem } from '@/domain/business';
 
 interface Props {
   brandName: string;
@@ -12,12 +12,20 @@ interface Props {
   hoursLabel: string | null;
   whatsappUrl: string | null;
   instagramUrl: string | null;
-  mode: SiteMode;
+  mapsUrl: string | null;
   navigation: readonly NavItem[];
 }
 
-const { brandName, cityLabel, address, hoursLabel, whatsappUrl, instagramUrl, mode, navigation } =
-  Astro.props;
+const {
+  brandName,
+  cityLabel,
+  address,
+  hoursLabel,
+  whatsappUrl,
+  instagramUrl,
+  mapsUrl,
+  navigation,
+} = Astro.props;
 ---
 
 <footer class="site-footer">
@@ -27,7 +35,7 @@ const { brandName, cityLabel, address, hoursLabel, whatsappUrl, instagramUrl, mo
         <BrandMark size="md" tagline="Alitas con sabor intenso" />
         <p class="type-body site-footer__desc">
           {address ? `${address} · ${cityLabel}.` : `${brandName} · ${cityLabel}.`}
-          {hoursLabel ? ` Horario publicado: ${hoursLabel}.` : ''}
+          {hoursLabel ? ` Atención de ${hoursLabel}.` : ''}
         </p>
       </div>
 
@@ -45,7 +53,7 @@ const { brandName, cityLabel, address, hoursLabel, whatsappUrl, instagramUrl, mo
       </nav>
 
       <div class="site-footer__channels">
-        <p class="type-eyebrow site-footer__heading">Canales oficiales</p>
+        <p class="type-eyebrow site-footer__heading">Canales directos</p>
         <ul class="site-footer__list">
           {whatsappUrl && (
             <li>
@@ -73,19 +81,31 @@ const { brandName, cityLabel, address, hoursLabel, whatsappUrl, instagramUrl, mo
               </a>
             </li>
           )}
+          {mapsUrl && (
+            <li>
+              <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="site-footer__link">
+                <span>Google Maps · Green Plaza</span>
+                <ArrowUpRight size={15} stroke-width={2} aria-hidden="true" />
+              </a>
+            </li>
+          )}
+          {mapsUrl && (
+            <li>
+              <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="site-footer__link">
+                <span>Google Maps · Green Plaza</span>
+                <ArrowUpRight size={15} stroke-width={2} aria-hidden="true" />
+              </a>
+            </li>
+          )}
         </ul>
       </div>
     </div>
 
     <div class="site-footer__bottom">
       <p class="type-caption">
-        {brandName} · {cityLabel} · Hora de Bolivia (America/La_Paz)
+        {brandName} · {cityLabel}
       </p>
-      <p class="type-caption">
-        {mode === 'preview'
-          ? 'Propuesta web en modo preview (noindex) · Fotos de plato referenciales'
-          : 'Sitio oficial verificado'}
-      </p>
+      <p class="type-caption">Green Plaza · 17:30 a 22:30 (Hora de Bolivia)</p>
     </div>
   </Container>
 </footer>

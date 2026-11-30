@@ -55,6 +55,12 @@ export const syntheticVerifiedProfile: BusinessProfile = {
     sourceIds: ['owner-confirmation-fixture'],
     checkedAt: '2026-11-30',
   },
+  instagramReelsUrl: {
+    value: 'https://www.instagram.com/firewingsbol/reels/',
+    status: 'verified',
+    sourceIds: ['owner-confirmation-fixture'],
+    checkedAt: '2026-11-30',
+  },
   facebook: {
     value: null,
     status: 'unverified',

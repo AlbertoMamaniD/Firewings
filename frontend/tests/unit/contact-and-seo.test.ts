@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
 import { businessProfile } from '@/content/business';
-import { buildVerifiedExternalUrl, buildWhatsAppUrl } from '@/features/contact/contact-link';
+import {
+  buildInstagramReelEmbedUrl,
+  buildVerifiedExternalUrl,
+  buildWhatsAppUrl,
+} from '@/features/contact/contact-link';
 import { buildLocalBusinessJsonLd, buildPageMetadata } from '@/lib/seo';
 
 import { syntheticConflictProfile, syntheticVerifiedProfile } from '../fixtures/business-fixtures';
@@ -35,6 +39,35 @@ describe('contact link builders', () => {
     );
     expect(buildVerifiedExternalUrl(businessProfile.instagram, ['facebook.com'])).toBeNull();
     expect(buildVerifiedExternalUrl(businessProfile.facebook, ['facebook.com'])).toBeNull();
+  });
+
+  it('converts verified Instagram Reel URLs into canonical embed URLs and rejects invalid ones', () => {
+    expect(
+      buildInstagramReelEmbedUrl({
+        value: 'https://www.instagram.com/reel/DYYQBRPA72q/?avpt=tracking',
+        status: 'verified',
+        sourceIds: ['test'],
+        checkedAt: '2026-11-30',
+      }),
+    ).toBe('https://www.instagram.com/reel/DYYQBRPA72q/embed/');
+
+    expect(
+      buildInstagramReelEmbedUrl({
+        value: 'https://evil.example/reel/DYYQBRPA72q/',
+        status: 'verified',
+        sourceIds: ['test'],
+        checkedAt: '2026-11-30',
+      }),
+    ).toBeNull();
+
+    expect(
+      buildInstagramReelEmbedUrl({
+        value: 'https://www.instagram.com/reel/DYYQBRPA72q/',
+        status: 'unverified',
+        sourceIds: [],
+        checkedAt: null,
+      }),
+    ).toBeNull();
   });
 });
 

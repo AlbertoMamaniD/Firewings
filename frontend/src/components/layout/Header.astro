@@ -1,47 +1,22 @@
 ---
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
-import Info from '@lucide/astro/icons/info';
 import Menu from '@lucide/astro/icons/menu';
 import X from '@lucide/astro/icons/x';
 
 import BrandMark from '@/components/ui/BrandMark.astro';
 import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
-import type { NavItem, SiteMode } from '@/domain/business';
+import type { NavItem } from '@/domain/business';
 
 interface Props {
-  mode: SiteMode;
-  previewBannerLabel: string;
-  previewBannerDetail: string;
   navigation: readonly NavItem[];
   ctaLabel: string;
   ctaHref: string;
   ctaExternal?: boolean;
 }
 
-const {
-  mode,
-  previewBannerLabel,
-  previewBannerDetail,
-  navigation,
-  ctaLabel,
-  ctaHref,
-  ctaExternal = false,
-} = Astro.props;
+const { navigation, ctaLabel, ctaHref, ctaExternal = false } = Astro.props;
 ---
-
-{mode === 'preview' && (
-  <div class="preview-ribbon" role="note" aria-label="Aviso de modo propuesta conceptual">
-    <Container>
-      <div class="preview-ribbon__inner">
-        <Info size={15} stroke-width={2} aria-hidden="true" class="preview-ribbon__icon" />
-        <p class="preview-ribbon__text">
-          <strong>{previewBannerLabel}:</strong> {previewBannerDetail}
-        </p>
-      </div>
-    </Container>
-  </div>
-)}
 
 <header class="site-header">
   <Container>
@@ -105,42 +80,22 @@ const {
 </header>
 
 <style>
-  .preview-ribbon {
-    background-color: var(--color-brand-crimson-deep);
-    border-bottom: 1px solid rgb(143 29 24 / 0.55);
-    color: var(--color-text-muted);
-    padding-block: 0.45rem;
-  }
-
-  .preview-ribbon__inner {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-2);
-  }
-
-  .preview-ribbon__icon {
-    flex-shrink: 0;
-    margin-top: 0.1875rem;
-    color: var(--color-brand-gold);
-  }
-
-  .preview-ribbon__text {
-    margin: 0;
-    font-size: 0.8125rem;
-    line-height: 1.4;
-  }
-
-  .preview-ribbon__text strong {
-    color: var(--color-text);
-    font-weight: 600;
-  }
-
   .site-header {
     position: sticky;
     top: 0;
     z-index: var(--z-header);
-    background-color: rgb(15 13 12 / 0.96);
+    background-color: rgb(15 13 12 / 0.94);
     border-bottom: 1px solid var(--color-border-subtle);
+    transition:
+      background-color var(--duration-ui) var(--ease-ui),
+      border-color var(--duration-ui) var(--ease-ui),
+      box-shadow var(--duration-ui) var(--ease-ui);
+  }
+
+  .site-header[data-scrolled='true'] {
+    background-color: rgb(15 13 12 / 0.98);
+    border-bottom-color: rgb(245 185 82 / 0.25);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
   }
 
   .site-header__bar {
@@ -165,6 +120,7 @@ const {
   }
 
   .desktop-nav__link {
+    position: relative;
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
@@ -176,9 +132,27 @@ const {
     transition: color var(--duration-ui) var(--ease-ui);
   }
 
+  .desktop-nav__link::after {
+    content: '';
+    position: absolute;
+    left: var(--space-1);
+    right: var(--space-1);
+    bottom: 0.5rem;
+    height: 2px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--duration-disclosure) var(--ease-enter);
+  }
+
   @media (hover: hover) and (pointer: fine) {
     .desktop-nav__link:hover {
       color: var(--color-text);
+    }
+
+    .desktop-nav__link:hover::after {
+      transform: scaleX(1);
     }
   }
 

@@ -1,85 +1,118 @@
-import type { OfferItem } from '@/domain/business';
+import type { OfferItem, WingFlavor } from '@/domain/business';
 
 export const offerSectionContent = {
-  eyebrow: 'La carta',
-  heading: 'Alitas, papas y combos hechos para compartir.',
-  lead: 'Elegí cómo querés disfrutar Fire Wings hoy. Consultá por WhatsApp las variedades de salsas, porciones y promociones vigentes del día.',
+  heading: 'Porciones claras y cinco sabores intensos.',
+  lead: 'Elegí el tamaño de tu combo y tu glaseado favorito. Precios referenciales en bolivianos; consultá disponibilidad y promociones del día por WhatsApp.',
+  flavorsTitle: 'Sabores de la casa',
+  flavorsNote: 'Consultá disponibilidad del día o combinación de salsas al pedir por WhatsApp.',
 } as const;
 
 export const offerItems: readonly OfferItem[] = [
   {
-    id: 'combos-de-alitas',
-    eyebrow: 'Especialidad de la casa',
-    title: 'Combos de alitas glaseadas',
+    id: 'combo-4-alitas',
+    portionTag: 'Individual · 4 piezas',
+    title: 'Combo 4 Alitas',
     summary:
-      'Nuestra combinación insignia: alitas crocantes con salsa intensa acompañadas de papas fritas rústicas, bastones de zanahoria y dips.',
-    components: ['Alitas glaseadas', 'Papas rústicas', 'Bastones de zanahoria', 'Salsas'],
-    highlights: [
-      'Preparadas al momento para conservar la textura crocante',
-      'Salsas de la casa disponibles según carta del día',
-      'Ideal para disfrutar en mesa en Green Plaza o pedir a casa',
-    ],
-    whatsappQuery:
-      'Hola Fire Wings Tarija, quiero consultar los combos de alitas, salsas y precios de hoy.',
+      'Porción ideal para antojo personal: cuatro alitas recién glaseadas en el sabor que elijas con guarnición crocante y salsa.',
+    components: ['4 alitas', 'Media porción de papa', 'Salsa a elección'],
+    whatsappQuery: 'Hola Fire Wings Tarija, quiero pedir o consultar el Combo de 4 alitas.',
     priceBobCents: {
-      value: null,
-      status: 'unverified',
-      sourceIds: [],
+      value: 2000,
+      status: 'outdated',
+      sourceIds: ['historical-menu-flyer-client-2026-11-30'],
       checkedAt: '2026-11-30',
     },
     imageKey: 'wings',
-    imageAlt:
-      'Imagen conceptual de alitas crocantes recién glaseadas con salsa ahumada sobre plato negro mate.',
+    imageAlt: 'Cuatro alitas crocantes recién glaseadas sobre plato negro de cerámica.',
     isConceptualImage: true,
   },
   {
-    id: 'papas-y-salsas',
-    eyebrow: 'Guarniciones y dips',
-    title: 'Papas rústicas y salsas aparte',
+    id: 'combo-6-alitas',
+    portionTag: 'Clásico · 6 piezas',
+    title: 'Combo 6 Alitas',
     summary:
-      'Papas doradas de corte grueso sazonadas al punto justo, pensadas para acompañar cada porción con dips extra de la casa.',
-    components: ['Papas sazonadas', 'Dips de la casa', 'Bastones frescos'],
-    highlights: [
-      'Papas crocantes ideales para sumar a cualquier pedido',
-      'Opciones de salsas adicionales para combinar sabores',
-      'Porciones pensadas tanto para individual como para mesa',
-    ],
-    whatsappQuery:
-      'Hola Fire Wings Tarija, quiero consultar porciones de papas y salsas disponibles hoy.',
+      'El punto medio equilibrado con seis alitas bañadas al momento, papas doradas y salsa para acompañar en Green Plaza o en casa.',
+    components: ['6 alitas', 'Media porción de papa', 'Salsa a elección'],
+    whatsappQuery: 'Hola Fire Wings Tarija, quiero pedir o consultar el Combo de 6 alitas.',
     priceBobCents: {
-      value: null,
-      status: 'unverified',
-      sourceIds: [],
+      value: 3000,
+      status: 'outdated',
+      sourceIds: ['historical-menu-flyer-client-2026-11-30'],
       checkedAt: '2026-11-30',
     },
-    imageKey: 'fries',
-    imageAlt:
-      'Imagen conceptual de papas fritas rústicas doradas con condimento suave acompañadas de dos salsas en cuencos oscuros.',
+    imageKey: 'lemon-pepper',
+    imageAlt: 'Seis alitas doradas estilo Lemon Pepper con papas rústicas, zanahoria y salsa.',
     isConceptualImage: true,
   },
   {
-    id: 'combos-para-compartir',
-    eyebrow: 'Para amigos y familia',
-    title: 'Opciones y promos para compartir',
+    id: 'combo-10-alitas',
+    portionTag: 'Contundente · 10 piezas',
+    title: 'Combo 10 Alitas',
     summary:
-      'Combinaciones de varios combos o bandejas para mesa en Green Plaza y noches en casa. Preguntá por nuestras promociones por tiempo limitado.',
-    components: ['Varios sabores', 'Papas para compartir', 'Salsas surtidas'],
-    highlights: [
-      'Combiná distintos glaseados en un mismo pedido',
-      'Promociones especiales anunciadas en @firewingsbol',
-      'Coordinación rápida para recojo en local o entrega',
-    ],
+      'Bandeja completa con diez alitas crocantes, porción entera de papas fritas y dos salsas para disfrutar sin quedarte corto.',
+    components: ['10 alitas', '1 porción entera de papa', '2 salsas'],
+    whatsappQuery: 'Hola Fire Wings Tarija, quiero pedir o consultar el Combo de 10 alitas.',
+    priceBobCents: {
+      value: 4000,
+      status: 'outdated',
+      sourceIds: ['historical-menu-flyer-client-2026-11-30'],
+      checkedAt: '2026-11-30',
+    },
+    imageKey: 'ten-wings',
+    imageAlt:
+      'Bandeja con diez alitas glaseadas en barbacoa, papas fritas, zanahoria y dos salsas.',
+    isConceptualImage: true,
+  },
+  {
+    id: 'promos-y-duos',
+    portionTag: 'Para compartir · Promos',
+    title: 'Dúos y Promos en @firewingsbol',
+    summary:
+      'Lanzamos promociones por tiempo limitado como combos dobles de alitas, papas y salsas. Consultanos cuál está activa hoy.',
+    components: ['Combos dobles', 'Papas rústicas', 'Bastones de zanahoria', 'Salsas'],
     whatsappQuery:
-      'Hola Fire Wings Tarija, quiero consultar las opciones y promociones vigentes para compartir.',
+      'Hola Fire Wings Tarija, quiero consultar qué promociones o combos para compartir están vigentes hoy.',
     priceBobCents: {
       value: null,
       status: 'unverified',
-      sourceIds: [],
+      sourceIds: ['instagram-poster-firewings-2026'],
       checkedAt: '2026-11-30',
     },
     imageKey: 'combo',
-    imageAlt:
-      'Imagen conceptual de bandeja oscura para compartir con alitas en dos glaseados, papas fritas doradas y tres salsas.',
+    imageAlt: 'Bandeja para compartir con dos variedades de alitas glaseadas, papas y tres salsas.',
     isConceptualImage: true,
+  },
+];
+
+export const wingFlavors: readonly WingFlavor[] = [
+  {
+    id: 'clasicas',
+    name: 'Clásicas',
+    profile: 'Fritura dorada y crujiente al punto justo, ideal para dipear con salsas aparte.',
+    intensity: 'Suave',
+  },
+  {
+    id: 'lemon-pepper',
+    name: 'Lemon Pepper',
+    profile: 'Toque cítrico fresco con pimienta negra quebrada y mantequilla sazonada.',
+    intensity: 'Aromático',
+  },
+  {
+    id: 'barbacoa',
+    name: 'Barbacoa',
+    profile: 'Glaseado ahumado y caramelizado de sabor profundo.',
+    intensity: 'Ahumado',
+  },
+  {
+    id: 'lemon-pepper-picante',
+    name: 'Lemon Pepper Picante',
+    profile: 'El perfil cítrico de la casa elevado con un golpe de picor equilibrado.',
+    intensity: 'Picante medio',
+  },
+  {
+    id: 'barbacoa-picante',
+    name: 'Barbacoa Picante',
+    profile: 'Dulzor ahumado con final picante intenso para quienes buscan fuego real.',
+    intensity: 'Intenso',
   },
 ];

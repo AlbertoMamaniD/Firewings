@@ -32,11 +32,27 @@
 
 @layer base {
   html {
+    color-scheme: dark;
     background-color: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-body);
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
+    caret-color: var(--color-accent);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -53,6 +69,8 @@
     font-family: var(--font-body);
     font-size: 1rem;
     line-height: 1.6;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
   img,
@@ -71,6 +89,7 @@
   button,
   summary {
     -webkit-tap-highlight-color: transparent;
+    text-underline-offset: 0.22em;
   }
 
   :focus-visible {

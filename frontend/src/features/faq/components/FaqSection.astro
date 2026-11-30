@@ -6,25 +6,18 @@ import SectionHeading from '@/components/ui/SectionHeading.astro';
 import type { FaqItem } from '@/domain/business';
 
 interface Props {
-  eyebrow: string;
   heading: string;
   lead: string;
   items: readonly FaqItem[];
 }
 
-const { eyebrow, heading, lead, items } = Astro.props;
+const { heading, lead, items } = Astro.props;
 ---
 
 <section id="preguntas" class="faq-section" aria-labelledby="preguntas-heading">
   <Container>
     <div class="faq-section__inner">
-      <SectionHeading
-        eyebrow={eyebrow}
-        title={heading}
-        lead={lead}
-        headingId="preguntas-heading"
-        surface="dark"
-      />
+      <SectionHeading title={heading} lead={lead} headingId="preguntas-heading" surface="dark" />
 
       <div class="faq-list">
         {items.map((item) => (
@@ -100,5 +93,9 @@ const { eyebrow, heading, lead, items } = Astro.props;
   .faq-item__answer {
     margin: 0 0 var(--space-5);
     color: var(--color-text-muted);
+  }
+
+  .faq-item[open] .faq-item__answer {
+    animation: faq-open var(--duration-disclosure) var(--ease-enter);
   }
 </style>

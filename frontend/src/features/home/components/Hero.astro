@@ -2,16 +2,15 @@
 import { Image, Picture } from 'astro:assets';
 import ArrowDown from '@lucide/astro/icons/arrow-down';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import MapPin from '@lucide/astro/icons/map-pin';
 
 import firewingsEmblem from '@/assets/brand/firewings-emblem.png';
 import heroImage from '@/assets/images/hero-wings-concept.jpg';
 import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
-import type { SiteMode } from '@/domain/business';
 
 interface Props {
-  mode: SiteMode;
-  eyebrow: string;
+  locationBadge: string;
   headline: string;
   lead: string;
   primaryCtaLabel: string;
@@ -20,15 +19,13 @@ interface Props {
   secondaryCtaLabel: string;
   secondaryCtaHref: string;
   imageAlt: string;
-  imageCaption: string;
   addressShort: string;
   hoursShort: string;
   phoneDisplay: string;
 }
 
 const {
-  mode,
-  eyebrow,
+  locationBadge,
   headline,
   lead,
   primaryCtaLabel,
@@ -37,7 +34,6 @@ const {
   secondaryCtaLabel,
   secondaryCtaHref,
   imageAlt,
-  imageCaption,
   addressShort,
   hoursShort,
   phoneDisplay,
@@ -48,9 +44,9 @@ const {
   <Container>
     <div class="hero__grid">
       <div class="hero__copy">
-        <p class="hero__eyebrow">
-          <span class="hero__dot" aria-hidden="true"></span>
-          <span class="type-eyebrow">{eyebrow}</span>
+        <p class="hero__location">
+          <MapPin size={15} stroke-width={2} aria-hidden="true" class="hero__location-icon" />
+          <span>{locationBadge}</span>
         </p>
 
         <h1 id="hero-heading" class="type-display hero__title">
@@ -103,18 +99,14 @@ const {
             <Image
               src={firewingsEmblem}
               alt=""
-              width={84}
-              height={84}
+              width={108}
+              height={108}
               loading="eager"
               decoding="sync"
               class="hero__seal-img"
             />
           </div>
-          {mode === 'preview' && <span class="hero__badge">Imagen conceptual</span>}
         </div>
-        {mode === 'preview' && (
-          <figcaption class="type-caption hero__caption">{imageCaption}</figcaption>
-        )}
       </figure>
     </div>
   </Container>
@@ -127,8 +119,8 @@ const {
     background:
       radial-gradient(
         ellipse 60% 55% at 78% 36%,
-        rgb(143 29 24 / 0.24) 0%,
-        rgb(50 12 10 / 0.1) 45%,
+        rgb(143 29 24 / 0.26) 0%,
+        rgb(50 12 10 / 0.12) 45%,
         transparent 75%
       ),
       var(--color-bg);
@@ -158,19 +150,24 @@ const {
     gap: var(--space-5);
   }
 
-  .hero__eyebrow {
+  .hero__location {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
+    width: fit-content;
     margin: 0;
+    padding: 0.32rem 0.85rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    border: 1px solid rgb(245 185 82 / 0.35);
     color: var(--color-brand-gold);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
   }
 
-  .hero__dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: var(--radius-pill);
-    background-color: var(--color-accent);
+  .hero__location-icon {
+    color: var(--color-accent);
     flex-shrink: 0;
   }
 
@@ -209,7 +206,7 @@ const {
   .hero__fact dt {
     font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--color-text-muted);
   }
@@ -225,14 +222,13 @@ const {
   .hero__media {
     margin: 0;
     display: grid;
-    gap: var(--space-3);
   }
 
   .hero__frame {
     position: relative;
     overflow: hidden;
     border-radius: var(--radius-lg);
-    border: 1px solid rgb(245 185 82 / 0.22);
+    border: 1px solid rgb(245 185 82 / 0.28);
     background-color: var(--color-surface);
     box-shadow: var(--shadow-surface);
     aspect-ratio: 4 / 3;
@@ -249,27 +245,29 @@ const {
     height: 100%;
     object-fit: cover;
     object-position: center;
+    animation: ember-settle var(--duration-focal) var(--ease-enter) both;
   }
 
   .hero__seal {
     position: absolute;
     top: var(--space-3);
     right: var(--space-3);
-    width: 4rem;
-    height: 4rem;
+    width: 5.25rem;
+    height: 5.25rem;
     border-radius: var(--radius-pill);
-    padding: 0.2rem;
-    background-color: rgb(15 13 12 / 0.78);
-    border: 1px solid rgb(245 185 82 / 0.55);
-    box-shadow: 0 8px 20px rgb(0 0 0 / 0.55);
+    padding: 0.25rem;
+    background-color: rgb(15 13 12 / 0.8);
+    border: 1.5px solid rgb(245 185 82 / 0.65);
+    box-shadow: 0 12px 28px rgb(0 0 0 / 0.6);
+    animation: seal-settle var(--duration-focal) var(--ease-enter) 120ms both;
   }
 
   @media (min-width: 64rem) {
     .hero__seal {
       top: var(--space-4);
       right: var(--space-4);
-      width: 5.25rem;
-      height: 5.25rem;
+      width: 6.75rem;
+      height: 6.75rem;
     }
   }
 
@@ -278,24 +276,5 @@ const {
     height: 100%;
     border-radius: var(--radius-pill);
     object-fit: cover;
-  }
-
-  .hero__badge {
-    position: absolute;
-    left: var(--space-3);
-    bottom: var(--space-3);
-    padding: 0.25rem 0.75rem;
-    border-radius: var(--radius-pill);
-    background-color: rgb(15 13 12 / 0.88);
-    border: 1px solid var(--color-border);
-    color: var(--color-text);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-  }
-
-  .hero__caption {
-    margin: 0;
-    color: var(--color-text-muted);
   }
 </style>

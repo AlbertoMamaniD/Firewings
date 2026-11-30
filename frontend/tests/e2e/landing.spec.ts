@@ -11,8 +11,21 @@ const VIEWPORTS = [
   { name: '1920x1080', width: 1920, height: 1080 },
 ] as const;
 
-test.describe('Fire Wings Tarija preview landing', () => {
-  test('renders home with es-BO, noindex, verified brand links, and zero console errors', async ({
+const MOCK_REEL_HTML =
+  '<!doctype html><html lang="es"><body style="margin:0;background:#111;color:#fff;font-family:sans-serif;display:grid;place-items:center;height:100vh">Reel Mock</body></html>';
+
+test.beforeEach(async ({ page }) => {
+  await page.route('https://www.instagram.com/reel/*/embed/**', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'text/html; charset=utf-8',
+      body: MOCK_REEL_HTML,
+    });
+  });
+});
+
+test.describe('Fire Wings Tarija landing', () => {
+  test('renders home with es-BO, noindex, embedded official Reels, Maps/WhatsApp links, enlarged emblem, and zero console errors', async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -25,6 +38,7 @@ test.describe('Fire Wings Tarija preview landing', () => {
       pageErrors.push(err.message);
     });
 
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
 
     await expect(page.locator('html')).toHaveAttribute('lang', 'es-BO');
@@ -34,14 +48,34 @@ test.describe('Fire Wings Tarija preview landing', () => {
     );
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('h1')).toContainText(/sabor intenso/i);
-    await expect(page.getByRole('note', { name: /propuesta conceptual/i })).toBeVisible();
+
+    await expect(page.getByText(/Imagen conceptual|Vista conceptual|Propuesta web/i)).toHaveCount(
+      0,
+    );
+
+    const headerEmblemBox = await page.locator('.site-header .brand-lockup__emblem').boundingBox();
+    expect(headerEmblemBox?.width ?? 0).toBeGreaterThanOrEqual(60);
 
     const whatsappLinks = page.locator('a[href^="https://wa.me/59164301298"]');
     await expect(whatsappLinks.first()).toHaveAttribute('rel', 'noopener noreferrer');
-    expect(await whatsappLinks.count()).toBeGreaterThanOrEqual(3);
+    expect(await whatsappLinks.count()).toBeGreaterThanOrEqual(4);
 
-    const instagramLinks = page.locator('a[href="https://www.instagram.com/firewingsbol/"]');
-    await expect(instagramLinks.first()).toHaveAttribute('rel', 'noopener noreferrer');
+    const mapsLinks = page.locator('a[href="https://maps.app.goo.gl/HLLxP9nEMmBL1nkA6"]');
+    expect(await mapsLinks.count()).toBeGreaterThanOrEqual(2);
+    await expect(mapsLinks.first()).toHaveAttribute('rel', 'noopener noreferrer');
+
+    // Verify all 3 official Reels are embedded in-page with lazy loading and descriptive titles
+    for (const shortcode of ['DYYQBRPA72q', 'DaG0oNQsPIQ', 'DL3ckfCRFx1']) {
+      const iframe = page.locator(
+        `iframe[src="https://www.instagram.com/reel/${shortcode}/embed/"]`,
+      );
+      await expect(iframe).toHaveCount(1);
+      await expect(iframe).toHaveAttribute('loading', 'lazy');
+      await expect(iframe).toHaveAttribute('title', /Reel oficial de Fire Wings Tarija/i);
+    }
+
+    await expect(page.getByText('Lemon Pepper Picante', { exact: true })).toBeVisible();
+    await expect(page.getByText('17:30 a 22:30').first()).toBeVisible();
 
     expect(consoleErrors).toEqual([]);
     expect(pageErrors).toEqual([]);

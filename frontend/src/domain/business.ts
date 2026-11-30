@@ -23,6 +23,7 @@ export interface BusinessProfile {
   readonly whatsapp: VerifiedField<string>;
   readonly whatsappPrefillText: VerifiedField<string>;
   readonly instagram: VerifiedField<string>;
+  readonly instagramReelsUrl: VerifiedField<string>;
   readonly facebook: VerifiedField<string>;
   readonly deliveryPlatformUrl: VerifiedField<string>;
   readonly hours: VerifiedField<readonly string[]>;
@@ -30,15 +31,14 @@ export interface BusinessProfile {
   readonly photographyApproved: boolean;
 }
 
-export type OfferImageKey = 'wings' | 'fries' | 'combo';
+export type OfferImageKey = 'wings' | 'lemon-pepper' | 'ten-wings' | 'combo';
 
 export interface OfferItem {
   readonly id: string;
-  readonly eyebrow: string;
+  readonly portionTag: string;
   readonly title: string;
   readonly summary: string;
   readonly components: readonly string[];
-  readonly highlights: readonly string[];
   readonly whatsappQuery: string;
   readonly priceBobCents: VerifiedField<number>;
   readonly imageKey: OfferImageKey;
@@ -46,12 +46,28 @@ export interface OfferItem {
   readonly isConceptualImage: boolean;
 }
 
+export interface WingFlavor {
+  readonly id: string;
+  readonly name: string;
+  readonly profile: string;
+  readonly intensity: 'Suave' | 'Aromático' | 'Ahumado' | 'Picante medio' | 'Intenso';
+}
+
 export interface BrandPillar {
   readonly id: string;
-  readonly index: string;
   readonly title: string;
   readonly description: string;
   readonly note: string;
+}
+
+export interface SocialReelCard {
+  readonly id: string;
+  readonly tag: string;
+  readonly title: string;
+  readonly caption: string;
+  readonly url: VerifiedField<string>;
+  readonly imageKey: 'ambience' | 'wings' | 'combo';
+  readonly imageAlt: string;
 }
 
 export interface SignatureFeature {

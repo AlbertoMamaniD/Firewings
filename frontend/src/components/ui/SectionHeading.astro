@@ -1,17 +1,15 @@
 ---
 interface Props {
-  eyebrow: string;
   title: string;
   lead?: string;
   headingId: string;
   surface?: 'dark' | 'light';
 }
 
-const { eyebrow, title, lead, headingId, surface = 'dark' } = Astro.props;
+const { title, lead, headingId, surface = 'dark' } = Astro.props;
 ---
 
 <header class:list={['section-heading', `section-heading--${surface}`]}>
-  <p class="type-eyebrow section-heading__eyebrow">{eyebrow}</p>
   <h2 id={headingId} class="type-h2 section-heading__title">
     {title}
   </h2>
@@ -22,19 +20,7 @@ const { eyebrow, title, lead, headingId, surface = 'dark' } = Astro.props;
   .section-heading {
     display: grid;
     gap: var(--space-4);
-    max-width: 44rem;
-  }
-
-  .section-heading__eyebrow {
-    margin: 0;
-  }
-
-  .section-heading--dark .section-heading__eyebrow {
-    color: var(--color-accent);
-  }
-
-  .section-heading--light .section-heading__eyebrow {
-    color: var(--color-accent-ink);
+    max-width: 46rem;
   }
 
   .section-heading__title {

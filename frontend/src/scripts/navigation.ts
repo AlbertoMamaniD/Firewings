@@ -1,11 +1,22 @@
 const DESKTOP_MEDIA_QUERY = '(min-width: 64rem)';
 
 export function initNavigation(): () => void {
+  const header = document.querySelector<HTMLElement>('.site-header');
   const toggleButton = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
   const mobilePanel = document.querySelector<HTMLElement>('[data-nav-panel]');
 
+  const onScroll = (): void => {
+    if (!header) return;
+    header.dataset.scrolled = window.scrollY > 24 ? 'true' : 'false';
+  };
+
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
   if (!toggleButton || !mobilePanel) {
-    return () => {};
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+    };
   }
 
   const desktopQuery = window.matchMedia(DESKTOP_MEDIA_QUERY);
@@ -53,6 +64,7 @@ export function initNavigation(): () => void {
   desktopQuery.addEventListener('change', onDesktopChange);
 
   return () => {
+    window.removeEventListener('scroll', onScroll);
     toggleButton.removeEventListener('click', onToggleClick);
     document.removeEventListener('keydown', onKeyDown);
     mobilePanel.removeEventListener('click', onPanelClick);

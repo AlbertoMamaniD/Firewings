@@ -1,4 +1,9 @@
-import type { BrandPillar, BusinessProfile, SignatureFeature } from '@/domain/business';
+import type {
+  BrandPillar,
+  BusinessProfile,
+  SignatureFeature,
+  SocialReelCard,
+} from '@/domain/business';
 
 export const businessProfile: BusinessProfile = {
   name: 'Fire Wings Tarija',
@@ -29,10 +34,9 @@ export const businessProfile: BusinessProfile = {
     checkedAt: '2026-11-30',
   },
   mapsUrl: {
-    value:
-      'https://www.google.com/maps/search/?api=1&query=Green+Plaza+Calle+Bolivar+OConnor+Junin+Tarija+Bolivia',
+    value: 'https://maps.app.goo.gl/HLLxP9nEMmBL1nkA6',
     status: 'verified',
-    sourceIds: ['instagram-firewingsbol-2026-11-30'],
+    sourceIds: ['client-provided-maps-link-2026-11-30'],
     checkedAt: '2026-11-30',
   },
   whatsapp: {
@@ -53,6 +57,12 @@ export const businessProfile: BusinessProfile = {
     sourceIds: ['instagram-firewingsbol-2026-11-30'],
     checkedAt: '2026-11-30',
   },
+  instagramReelsUrl: {
+    value: 'https://www.instagram.com/firewingsbol/reels/',
+    status: 'verified',
+    sourceIds: ['instagram-firewingsbol-reels-2026-11-30'],
+    checkedAt: '2026-11-30',
+  },
   facebook: {
     value: null,
     status: 'unverified',
@@ -71,95 +81,131 @@ export const businessProfile: BusinessProfile = {
     sourceIds: ['instagram-firewingsbol-2026-11-30'],
     checkedAt: '2026-11-30',
   },
-  // Production gate stays blocked until original vector files, real photo session, and written sign-off exist.
   logoApproved: false,
   photographyApproved: false,
 };
 
 export const heroContent = {
-  eyebrow: 'Green Plaza · Tarija, Bolivia',
+  locationBadge: 'Green Plaza · Tarija, Bolivia',
   headline: 'Alitas con sabor intenso.',
-  lead: 'Crujientes por fuera, bañadas en salsas intensas y servidas con papas rústicas, bastones de zanahoria y dips de la casa. En Green Plaza o directo por WhatsApp.',
+  lead: 'Crujientes por fuera, bañadas al momento en nuestras cinco salsas y servidas con papas rústicas y bastones de zanahoria. En Green Plaza o directo por WhatsApp.',
   primaryCta: 'Pedir por WhatsApp',
-  secondaryCta: 'Ver la carta',
+  secondaryCta: 'Ver combos y sabores',
   heroImageAlt:
-    'Imagen conceptual de alitas de pollo crocantes con glaseado ahumado, papas fritas rústicas y dos salsas servidas en plato oscuro de cerámica.',
-  heroImageCaption:
-    'Fotografía conceptual de propuesta (preview). Los platos definitivos se actualizan con sesión propia de Fire Wings.',
+    'Plato de alitas de pollo crocantes con glaseado ahumado, papas fritas rústicas y dos salsas de la casa.',
 } as const;
 
 export const signatureFeatures: readonly SignatureFeature[] = [
   {
-    id: 'alitas-al-momento',
+    id: 'cinco-sabores',
     icon: 'flame',
-    title: 'Sabor intenso',
-    detail: 'Alitas crocantes glaseadas al pedido para mantener textura y temperatura.',
+    title: '5 sabores de la casa',
+    detail: 'Lemon Pepper, Barbacoa, versiones picantes y Clásicas recién hechas.',
   },
   {
-    id: 'acompanamiento-completo',
+    id: 'combos-a-medida',
     icon: 'utensils',
-    title: 'Combo completo',
-    detail: 'Servidas con papas rústicas sazonadas, bastones de zanahoria y salsas.',
+    title: 'Combos de 4, 6 y 10',
+    detail: 'Porciones individuales o para compartir acompañadas de papas y salsas.',
   },
   {
     id: 'green-plaza',
     icon: 'map-pin',
     title: 'Green Plaza Tarija',
-    detail: "Calle Bolívar entre O'Connor y Junín, espacio de comida y mini golf.",
+    detail: "Calle Bolívar entre O'Connor y Junín · Mini Golf & Food.",
   },
   {
     id: 'pedido-directo',
     icon: 'message-circle',
     title: 'WhatsApp 64301298',
-    detail: 'Atención directa de 17:30 a 22:30 para pedidos en local, recojo o entrega.',
+    detail: 'Atención de 17:30 a 22:30 para mesa, recojo en local o entrega.',
   },
 ];
 
 export const brandStoryContent = {
-  eyebrow: 'La experiencia Fire Wings',
   heading: 'Misma pasión, mismo sabor, ahora en Green Plaza.',
-  lead: 'Llevamos nuestra receta de alitas al corazón de Tarija en un espacio pensado para pasarla bien con amigos, familia o pedir directo a casa sin complicaciones.',
+  lead: 'Llevamos nuestra receta de alitas al centro de Tarija dentro de Green Plaza Mini Golf & Food: un punto cómodo para caer con amigos, compartir una bandeja recién salida de cocina o pedir directo a casa.',
+  ambienceImageAlt:
+    'Bandeja de alitas glaseadas, papas fritas y salsas sobre mesa de madera con luces cálidas de fondo.',
   pillars: [
     {
       id: 'textura-y-glaseado',
-      index: '01',
-      title: 'Crocante real y salsas con carácter',
+      title: 'Recién glaseadas, nunca recalentadas',
       description:
-        'Cada porción sale recién hecha y glaseada al momento, acompañada de papas doradas, bastones frescos de zanahoria y salsas para combinar a tu gusto.',
-      note: 'Consultá las variedades de salsas y promociones vigentes del día por WhatsApp.',
+        'Cada orden se prepara al momento para conservar la piel crocante bajo glaseados intensos como Lemon Pepper o Barbacoa Picante.',
+      note: 'Acompañadas de papas doradas, bastones de zanahoria y dips.',
     },
     {
       id: 'punto-en-green-plaza',
-      index: '02',
-      title: 'Un plan completo en pleno centro',
+      title: 'En pleno centro sobre Calle Bolívar',
       description:
-        "Nos encontrás en Green Plaza (Calle Bolívar entre O'Connor y Junín), integrando alitas recién servidas con el ambiente nocturno de Mini Golf & Food en Tarija.",
-      note: 'Horario publicado de atención: 17:30 a 22:30 (hora de Bolivia).',
+        "Nos encontrás dentro de Green Plaza (Calle Bolívar entre O'Connor y Junín), combinando buena comida con ambiente de tarde y noche en Tarija.",
+      note: 'Horario de atención: 17:30 a 22:30 (hora de Bolivia).',
     },
     {
       id: 'pedido-sin-vueltas',
-      index: '03',
-      title: 'Elegís en segundos y pedís directo',
+      title: 'Trato directo por WhatsApp',
       description:
-        'Sin registros ni formularios eternos: abrís WhatsApp al 64301298, confirmás tus combos y salsas del día, y coordinás consumo en mesa, recojo o entrega.',
-      note: 'Novedades y promociones por tiempo limitado en @firewingsbol.',
+        'Escribís al 64301298, elegís el tamaño de tu combo y tus sabores favoritos, y coordinás al instante consumo en local, recojo o delivery.',
+      note: 'Promociones especiales publicadas en @firewingsbol.',
     },
   ] satisfies readonly BrandPillar[],
 } as const;
 
-export const contactContent = {
-  eyebrow: 'Ubicación y pedidos',
-  heading: 'Visitanos en Green Plaza o pedí directo por WhatsApp.',
-  lead: 'Estamos en el centro de Tarija listos para tu tarde y noche. Escribinos directo para conocer la carta del día, salsas disponibles y promociones vigentes.',
-  cardTitle: 'Pedí directo o vení a Green Plaza',
-  cardSubtitle:
-    'Confirmá combos, variedades de salsas y disponibilidad al instante por WhatsApp o mirá nuestras últimas novedades en Instagram.',
-  previewFootnote:
-    'Versión preview privada (noindex): los datos de contacto, ubicación y horario provienen de @firewingsbol. Las fotografías de platos y carta con precios completos se actualizan al confirmar el lanzamiento.',
+export const socialShowcaseContent = {
+  heading: 'Nuestros reels en @firewingsbol.',
+  lead: 'Mirá cómo salen nuestras alitas, el ambiente nocturno en Green Plaza y las promociones activas directamente en los reels oficiales de Fire Wings.',
+  ctaLabel: 'Ver todos los reels',
+  cards: [
+    {
+      id: 'reel-dyyqbrpa72q',
+      tag: 'Reel oficial · @firewingsbol',
+      title: 'Sabor intenso recién salido de cocina',
+      caption: 'Abrí el reel oficial en Instagram y mirá el glaseado y crocante en detalle.',
+      url: {
+        value: 'https://www.instagram.com/reel/DYYQBRPA72q/',
+        status: 'verified',
+        sourceIds: ['client-provided-reel-2026-11-30'],
+        checkedAt: '2026-11-30',
+      },
+      imageKey: 'wings',
+      imageAlt: 'Primer plano de alitas glaseadas con salsa intensa sobre plato oscuro.',
+    },
+    {
+      id: 'reel-dag0onqspiq',
+      tag: 'Reel oficial · Green Plaza',
+      title: 'Noches de alitas y amigos en el centro',
+      caption: 'Mirá el reel oficial de Fire Wings en Tarija y vení a disfrutar de 17:30 a 22:30.',
+      url: {
+        value: 'https://www.instagram.com/reel/DaG0oNQsPIQ/',
+        status: 'verified',
+        sourceIds: ['client-provided-reel-2026-11-30'],
+        checkedAt: '2026-11-30',
+      },
+      imageKey: 'ambience',
+      imageAlt: 'Mesa nocturna con bandeja de alitas crocantes y papas rústicas.',
+    },
+    {
+      id: 'reel-dl3ckfcrfx1',
+      tag: 'Reel oficial · Combos y promos',
+      title: 'Combos y salsas de la casa',
+      caption: 'Tocá para reproducir el reel en Instagram y conocer nuestras combinaciones.',
+      url: {
+        value: 'https://www.instagram.com/reel/DL3ckfCRFx1/',
+        status: 'verified',
+        sourceIds: ['client-provided-reel-2026-11-30'],
+        checkedAt: '2026-11-30',
+      },
+      imageKey: 'combo',
+      imageAlt: 'Bandeja para compartir con alitas glaseadas, papas doradas y tres salsas.',
+    },
+  ] satisfies readonly SocialReelCard[],
 } as const;
 
-export const previewBannerContent = {
-  label: 'Propuesta web (preview)',
-  detail:
-    'Demo privada no indexable con datos verificados de @firewingsbol. Fotos de platos referenciales y carta completa sujetas a aprobación final.',
+export const contactContent = {
+  heading: 'Visitanos en Green Plaza o pedí directo por WhatsApp.',
+  lead: 'Abrimos de 17:30 a 22:30 en el corazón de Tarija. Tocá el enlace de Google Maps para llegar directo o escribinos por WhatsApp para confirmar tu pedido.',
+  cardTitle: 'Pedí directo o vení a Green Plaza',
+  cardSubtitle:
+    'Confirmá sabores disponibles, promociones del día y combos vigentes al instante por WhatsApp.',
 } as const;
