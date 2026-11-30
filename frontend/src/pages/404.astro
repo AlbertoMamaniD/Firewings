@@ -8,6 +8,8 @@ import Container from '@/components/ui/Container.astro';
 import { siteConfig } from '@/config/site';
 import { businessProfile, previewBannerContent } from '@/content/business';
 import { primaryNavigation } from '@/content/navigation';
+import { isVerified } from '@/domain/validation';
+import { buildVerifiedExternalUrl, buildWhatsAppUrl } from '@/features/contact/contact-link';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { buildPageMetadata } from '@/lib/seo';
 
@@ -15,20 +17,25 @@ const metadata = buildPageMetadata({
   mode: 'preview',
   siteUrl: null,
   pathname: '/404',
-  title: 'Página no encontrada — FireWings Tarija',
-  description: 'La ruta solicitada no existe en esta propuesta web para FireWings Tarija.',
+  title: 'Página no encontrada — Fire Wings Tarija',
+  description: 'La ruta solicitada no existe en el sitio de Fire Wings Tarija.',
 });
 
 const rootNavigation = primaryNavigation.map((item) => ({
   ...item,
   href: `/${item.href}`,
 }));
+
+const whatsappUrl = buildWhatsAppUrl(businessProfile.whatsapp, businessProfile.whatsappPrefillText);
+const instagramUrl = buildVerifiedExternalUrl(businessProfile.instagram, ['instagram.com']);
+const verifiedAddress = isVerified(businessProfile.address) ? businessProfile.address.value : null;
+const verifiedHours = isVerified(businessProfile.hours)
+  ? (businessProfile.hours.value[0] ?? null)
+  : null;
 ---
 
 <BaseLayout metadata={metadata} lang={siteConfig.lang}>
   <Header
-    brandName={businessProfile.name}
-    cityLabel={businessProfile.displayCity}
     mode={siteConfig.mode}
     previewBannerLabel={previewBannerContent.label}
     previewBannerDetail={previewBannerContent.detail}
@@ -43,8 +50,7 @@ const rootNavigation = primaryNavigation.map((item) => ({
         <p class="type-eyebrow not-found__eyebrow">Error 404</p>
         <h1 class="type-display not-found__title">No encontramos esa página.</h1>
         <p class="type-lead not-found__lead">
-          El enlace que abriste no corresponde a ninguna sección de esta propuesta web para
-          FireWings Tarija.
+          El enlace que abriste no corresponde a ninguna sección de Fire Wings Tarija.
         </p>
         <div>
           <Button href="/" variant="primary">
@@ -59,6 +65,10 @@ const rootNavigation = primaryNavigation.map((item) => ({
   <Footer
     brandName={businessProfile.name}
     cityLabel={businessProfile.displayCity}
+    address={verifiedAddress}
+    hoursLabel={verifiedHours}
+    whatsappUrl={whatsappUrl}
+    instagramUrl={instagramUrl}
     mode={siteConfig.mode}
     navigation={rootNavigation}
   />
@@ -80,7 +90,7 @@ const rootNavigation = primaryNavigation.map((item) => ({
 
   .not-found__eyebrow {
     margin: 0;
-    color: var(--color-accent);
+    color: var(--color-brand-gold);
   }
 
   .not-found__title {

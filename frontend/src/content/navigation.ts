@@ -1,8 +1,8 @@
 import type { NavItem } from '@/domain/business';
 
 export const primaryNavigation: readonly NavItem[] = [
-  { href: '#propuesta', label: 'Propuesta' },
-  { href: '#enfoque', label: 'Enfoque' },
-  { href: '#contacto', label: 'Contacto' },
+  { href: '#carta', label: 'La Carta' },
+  { href: '#experiencia', label: 'Experiencia' },
+  { href: '#ubicacion', label: 'Ubicación' },
   { href: '#preguntas', label: 'Preguntas' },
 ];

@@ -2,16 +2,16 @@ import type { VerifiedField } from '@/domain/business';
 import { isSafeHttpsUrl, isVerified, normalizeWhatsAppNumber } from '@/domain/validation';
 
 const DEFAULT_WHATSAPP_PREFILL =
-  'Hola FireWings Tarija, quiero consultar la carta y disponibilidad.';
+  'Hola Fire Wings Tarija, quiero consultar la carta del día y hacer un pedido.';
 
 /**
  * Builds a verified wa.me URL only when the phone number has status === 'verified'
- * and passes international format validation. Returns null otherwise so preview never
- * renders unauthorized external contact links.
+ * and passes international format validation.
  */
 export function buildWhatsAppUrl(
   phoneField: VerifiedField<string>,
   prefillField?: VerifiedField<string>,
+  overrideMessage?: string,
 ): string | null {
   if (!isVerified(phoneField)) {
     return null;
@@ -22,10 +22,13 @@ export function buildWhatsAppUrl(
     return null;
   }
 
+  const trimmedOverride = overrideMessage?.trim();
   const message =
-    prefillField && isVerified(prefillField) && prefillField.value.trim().length > 0
-      ? prefillField.value.trim()
-      : DEFAULT_WHATSAPP_PREFILL;
+    trimmedOverride && trimmedOverride.length > 0
+      ? trimmedOverride
+      : prefillField && isVerified(prefillField) && prefillField.value.trim().length > 0
+        ? prefillField.value.trim()
+        : DEFAULT_WHATSAPP_PREFILL;
 
   return `https://wa.me/${normalized}?text=${encodeURIComponent(message)}`;
 }

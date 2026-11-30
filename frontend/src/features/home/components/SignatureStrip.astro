@@ -1,0 +1,108 @@
+---
+import Flame from '@lucide/astro/icons/flame';
+import MapPin from '@lucide/astro/icons/map-pin';
+import MessageCircle from '@lucide/astro/icons/message-circle';
+import Utensils from '@lucide/astro/icons/utensils';
+
+import Container from '@/components/ui/Container.astro';
+import type { SignatureFeature } from '@/domain/business';
+
+interface Props {
+  features: readonly SignatureFeature[];
+}
+
+const { features } = Astro.props;
+---
+
+<section class="signature-strip" aria-label="Características principales de Fire Wings">
+  <Container>
+    <ul class="signature-strip__grid">
+      {features.map((item) => (
+        <li class="signature-strip__item">
+          <span class="signature-strip__icon-box" aria-hidden="true">
+            {item.icon === 'flame' && <Flame size={20} stroke-width={1.85} />}
+            {item.icon === 'utensils' && <Utensils size={20} stroke-width={1.85} />}
+            {item.icon === 'map-pin' && <MapPin size={20} stroke-width={1.85} />}
+            {item.icon === 'message-circle' && <MessageCircle size={20} stroke-width={1.85} />}
+          </span>
+          <div class="signature-strip__copy">
+            <p class="signature-strip__title">{item.title}</p>
+            <p class="signature-strip__detail">{item.detail}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</section>
+
+<style>
+  .signature-strip {
+    background-color: var(--color-surface);
+    border-block: 1px solid var(--color-border-subtle);
+    padding-block: var(--space-6);
+  }
+
+  .signature-strip__grid {
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: minmax(0, 1fr);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (min-width: 40rem) {
+    .signature-strip__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .signature-strip__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-6);
+    }
+  }
+
+  .signature-strip__item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .signature-strip__icon-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-brand-crimson-deep);
+    border: 1px solid rgb(143 29 24 / 0.65);
+    color: var(--color-brand-gold);
+  }
+
+  .signature-strip__copy {
+    display: grid;
+    gap: 0.1875rem;
+  }
+
+  .signature-strip__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    color: var(--color-text);
+  }
+
+  .signature-strip__detail {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--color-text-muted);
+  }
+</style>

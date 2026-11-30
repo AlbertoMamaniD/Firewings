@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+
+import firewingsEmblem from '@/assets/brand/firewings-emblem.png';
 import Container from '@/components/ui/Container.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import type { BrandPillar } from '@/domain/business';
@@ -13,16 +16,39 @@ interface Props {
 const { eyebrow, heading, lead, pillars } = Astro.props;
 ---
 
-<section id="enfoque" class="story-section" data-surface="light" aria-labelledby="enfoque-heading">
+<section
+  id="experiencia"
+  class="story-section"
+  data-surface="light"
+  aria-labelledby="experiencia-heading"
+>
   <Container>
-    <div class="story-section__inner">
-      <SectionHeading
-        eyebrow={eyebrow}
-        title={heading}
-        lead={lead}
-        headingId="enfoque-heading"
-        surface="light"
-      />
+    <div class="story-section__layout">
+      <div class="story-section__intro">
+        <SectionHeading
+          eyebrow={eyebrow}
+          title={heading}
+          lead={lead}
+          headingId="experiencia-heading"
+          surface="light"
+        />
+
+        <div class="story-stamp" data-reveal>
+          <Image
+            src={firewingsEmblem}
+            alt="Emblema oficial de Fire Wings — Sabor Intenso"
+            width={64}
+            height={64}
+            loading="eager"
+            decoding="async"
+            class="story-stamp__emblem"
+          />
+          <div class="story-stamp__copy">
+            <p class="story-stamp__title">Green Plaza · Mini Golf &amp; Food</p>
+            <p class="story-stamp__meta">Calle Bolívar entre O'Connor y Junín · Tarija</p>
+          </div>
+        </div>
+      </div>
 
       <ol class="pillar-list">
         {pillars.map((pillar) => (
@@ -49,9 +75,58 @@ const { eyebrow, heading, lead, pillars } = Astro.props;
     color: var(--color-light-text);
   }
 
-  .story-section__inner {
+  .story-section__layout {
     display: grid;
     gap: var(--space-10);
+    align-items: start;
+  }
+
+  @media (min-width: 64rem) {
+    .story-section__layout {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-12);
+    }
+  }
+
+  .story-section__intro {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .story-stamp {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-md);
+    background-color: var(--color-light-surface);
+    border: 1px solid var(--color-light-border);
+    max-width: 28rem;
+  }
+
+  .story-stamp__emblem {
+    flex-shrink: 0;
+    border-radius: var(--radius-pill);
+  }
+
+  .story-stamp__copy {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .story-stamp__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.15;
+    color: var(--color-light-text);
+  }
+
+  .story-stamp__meta {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--color-light-muted);
   }
 
   .pillar-list {
@@ -70,18 +145,18 @@ const { eyebrow, heading, lead, pillars } = Astro.props;
     border-bottom: 1px solid var(--color-light-border);
   }
 
-  @media (min-width: 48rem) {
+  @media (min-width: 40rem) {
     .pillar-item {
-      grid-template-columns: 5rem minmax(0, 1fr);
-      gap: var(--space-8);
-      padding-block: var(--space-8);
+      grid-template-columns: 4.25rem minmax(0, 1fr);
+      gap: var(--space-6);
+      padding-block: var(--space-6);
     }
   }
 
   .pillar-item__index {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+    font-size: clamp(2rem, 1.5rem + 1.4vw, 2.75rem);
     line-height: 1;
     color: var(--color-accent-ink);
   }
@@ -104,6 +179,6 @@ const { eyebrow, heading, lead, pillars } = Astro.props;
   .pillar-item__note {
     margin: var(--space-1) 0 0;
     color: var(--color-light-muted);
-    font-weight: 500;
+    font-weight: 600;
   }
 </style>

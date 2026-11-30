@@ -11,8 +11,8 @@ const VIEWPORTS = [
   { name: '1920x1080', width: 1920, height: 1080 },
 ] as const;
 
-test.describe('FireWings Tarija preview landing', () => {
-  test('renders home with es-BO, noindex, no console errors, and no unauthorized wa.me links', async ({
+test.describe('Fire Wings Tarija preview landing', () => {
+  test('renders home with es-BO, noindex, verified brand links, and zero console errors', async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -33,8 +33,15 @@ test.describe('FireWings Tarija preview landing', () => {
       'noindex, nofollow',
     );
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('a[href*="wa.me"]')).toHaveCount(0);
+    await expect(page.locator('h1')).toContainText(/sabor intenso/i);
     await expect(page.getByRole('note', { name: /propuesta conceptual/i })).toBeVisible();
+
+    const whatsappLinks = page.locator('a[href^="https://wa.me/59164301298"]');
+    await expect(whatsappLinks.first()).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(await whatsappLinks.count()).toBeGreaterThanOrEqual(3);
+
+    const instagramLinks = page.locator('a[href="https://www.instagram.com/firewingsbol/"]');
+    await expect(instagramLinks.first()).toHaveAttribute('rel', 'noopener noreferrer');
 
     expect(consoleErrors).toEqual([]);
     expect(pageErrors).toEqual([]);

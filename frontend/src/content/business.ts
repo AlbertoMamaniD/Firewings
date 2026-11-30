@@ -1,49 +1,62 @@
-import type { BrandPillar, BusinessProfile } from '@/domain/business';
+import type { BrandPillar, BusinessProfile, SignatureFeature } from '@/domain/business';
 
 export const businessProfile: BusinessProfile = {
-  name: 'FireWings Tarija',
+  name: 'Fire Wings Tarija',
   displayCity: 'Tarija, Bolivia',
   timezone: 'America/La_Paz',
+  slogan: {
+    value: 'Alitas con sabor intenso',
+    status: 'verified',
+    sourceIds: ['instagram-firewingsbol-2026-11-30', 'facebook-firewings-tarija-2026-05-25'],
+    checkedAt: '2026-11-30',
+  },
   sector: {
     value: 'food',
     status: 'verified',
-    sourceIds: ['boliviahub-registry-2026-11-30', 'pedidosya-bo-2026-11-30'],
+    sourceIds: ['instagram-firewingsbol-2026-11-30', 'pedidosya-bo-2026-11-30'],
     checkedAt: '2026-11-30',
   },
   location: {
     value: 'Tarija, Bolivia',
     status: 'verified',
-    sourceIds: ['boliviahub-registry-2026-11-30', 'pedidosya-bo-2026-11-30'],
+    sourceIds: ['instagram-firewingsbol-2026-11-30', 'facebook-firewings-tarija-2026-05-25'],
     checkedAt: '2026-11-30',
   },
   address: {
-    value: null,
-    status: 'unverified',
-    sourceIds: ['boliviahub-registry-2026-11-30'],
+    value: "Green Plaza, Calle Bolívar entre O'Connor y Junín",
+    status: 'verified',
+    sourceIds: ['instagram-firewingsbol-2026-11-30', 'instagram-post-green-plaza-2026-06-06'],
+    checkedAt: '2026-11-30',
+  },
+  mapsUrl: {
+    value:
+      'https://www.google.com/maps/search/?api=1&query=Green+Plaza+Calle+Bolivar+OConnor+Junin+Tarija+Bolivia',
+    status: 'verified',
+    sourceIds: ['instagram-firewingsbol-2026-11-30'],
     checkedAt: '2026-11-30',
   },
   whatsapp: {
-    value: null,
-    status: 'unverified',
-    sourceIds: ['boliviahub-registry-2026-11-30'],
+    value: '+591 64301298',
+    status: 'verified',
+    sourceIds: ['instagram-firewingsbol-2026-11-30', 'instagram-poster-firewings-2026'],
     checkedAt: '2026-11-30',
   },
   whatsappPrefillText: {
-    value: null,
-    status: 'unverified',
-    sourceIds: [],
-    checkedAt: null,
+    value: 'Hola Fire Wings Tarija, quiero consultar la carta del día y hacer un pedido.',
+    status: 'verified',
+    sourceIds: ['instagram-firewingsbol-2026-11-30'],
+    checkedAt: '2026-11-30',
   },
   instagram: {
-    value: null,
-    status: 'unverified',
-    sourceIds: [],
+    value: 'https://www.instagram.com/firewingsbol/',
+    status: 'verified',
+    sourceIds: ['instagram-firewingsbol-2026-11-30'],
     checkedAt: '2026-11-30',
   },
   facebook: {
     value: null,
     status: 'unverified',
-    sourceIds: [],
+    sourceIds: ['facebook-firewings-tarija-2026-05-25'],
     checkedAt: '2026-11-30',
   },
   deliveryPlatformUrl: {
@@ -53,78 +66,100 @@ export const businessProfile: BusinessProfile = {
     checkedAt: '2026-11-30',
   },
   hours: {
-    value: null,
-    status: 'unverified',
-    sourceIds: [],
+    value: ['17:30 a 22:30 (hora de Bolivia)'],
+    status: 'verified',
+    sourceIds: ['instagram-firewingsbol-2026-11-30'],
     checkedAt: '2026-11-30',
   },
+  // Production gate stays blocked until original vector files, real photo session, and written sign-off exist.
   logoApproved: false,
   photographyApproved: false,
 };
 
 export const heroContent = {
-  eyebrow: 'Propuesta web conceptual · Tarija, Bolivia',
-  headline: 'Alitas crocantes, salsas intensas y pedido directo sin rodeos.',
-  lead: 'Una presentación digital pensada para que quienes descubren FireWings en Tarija vean la propuesta en segundos y pasen directo a consultar o pedir por WhatsApp.',
-  primaryCtaPreview: 'Ver activación de contacto',
-  primaryCtaProduction: 'Pedir por WhatsApp',
-  secondaryCta: 'Explorar la propuesta',
+  eyebrow: 'Green Plaza · Tarija, Bolivia',
+  headline: 'Alitas con sabor intenso.',
+  lead: 'Crujientes por fuera, bañadas en salsas intensas y servidas con papas rústicas, bastones de zanahoria y dips de la casa. En Green Plaza o directo por WhatsApp.',
+  primaryCta: 'Pedir por WhatsApp',
+  secondaryCta: 'Ver la carta',
   heroImageAlt:
-    'Imagen conceptual de alitas de pollo crocantes con glaseado ahumado, papas fritas sazonadas y dos salsas servidas en plato oscuro de cerámica.',
+    'Imagen conceptual de alitas de pollo crocantes con glaseado ahumado, papas fritas rústicas y dos salsas servidas en plato oscuro de cerámica.',
   heroImageCaption:
-    'Imagen conceptual de dirección fotográfica para preview. Se reemplaza por fotografía propia de FireWings antes de publicar.',
+    'Fotografía conceptual de propuesta (preview). Los platos definitivos se actualizan con sesión propia de Fire Wings.',
 } as const;
 
+export const signatureFeatures: readonly SignatureFeature[] = [
+  {
+    id: 'alitas-al-momento',
+    icon: 'flame',
+    title: 'Sabor intenso',
+    detail: 'Alitas crocantes glaseadas al pedido para mantener textura y temperatura.',
+  },
+  {
+    id: 'acompanamiento-completo',
+    icon: 'utensils',
+    title: 'Combo completo',
+    detail: 'Servidas con papas rústicas sazonadas, bastones de zanahoria y salsas.',
+  },
+  {
+    id: 'green-plaza',
+    icon: 'map-pin',
+    title: 'Green Plaza Tarija',
+    detail: "Calle Bolívar entre O'Connor y Junín, espacio de comida y mini golf.",
+  },
+  {
+    id: 'pedido-directo',
+    icon: 'message-circle',
+    title: 'WhatsApp 64301298',
+    detail: 'Atención directa de 17:30 a 22:30 para pedidos en local, recojo o entrega.',
+  },
+];
+
 export const brandStoryContent = {
-  eyebrow: 'Enfoque de la propuesta',
-  heading: 'Diseñada para convertir visitas nocturnas desde móvil en pedidos reales.',
-  lead: 'En Tarija, la mayoría de las búsquedas de comida rápida ocurre desde el teléfono y entre redes sociales. Esta estructura elimina fricción: carga rápida, carta escaneable y un único camino de contacto verificado.',
+  eyebrow: 'La experiencia Fire Wings',
+  heading: 'Misma pasión, mismo sabor, ahora en Green Plaza.',
+  lead: 'Llevamos nuestra receta de alitas al corazón de Tarija en un espacio pensado para pasarla bien con amigos, familia o pedir directo a casa sin complicaciones.',
   pillars: [
     {
-      id: 'producto-protagonista',
+      id: 'textura-y-glaseado',
       index: '01',
-      title: 'Producto al frente, sin ruido de plantilla',
+      title: 'Crocante real y salsas con carácter',
       description:
-        'Composición editorial oscura que resalta textura crocante, glaseados y porciones. Sin carruseles lentos ni bloques genéricos que distraigan del plato.',
-      note: 'Tokens adaptables al manual oficial de FireWings.',
+        'Cada porción sale recién hecha y glaseada al momento, acompañada de papas doradas, bastones frescos de zanahoria y salsas para combinar a tu gusto.',
+      note: 'Consultá las variedades de salsas y promociones vigentes del día por WhatsApp.',
     },
     {
-      id: 'lectura-en-movil',
+      id: 'punto-en-green-plaza',
       index: '02',
-      title: 'Lectura inmediata en pantallas pequeñas',
+      title: 'Un plan completo en pleno centro',
       description:
-        'Pensada desde 320 px con tipografía local ligera, imágenes optimizadas y botones táctiles amplios para consultar carta, salsas y modalidad de entrega en pocos segundos.',
-      note: 'HTML estático, accesible por teclado y funcional sin JavaScript.',
+        "Nos encontrás en Green Plaza (Calle Bolívar entre O'Connor y Junín), integrando alitas recién servidas con el ambiente nocturno de Mini Golf & Food en Tarija.",
+      note: 'Horario publicado de atención: 17:30 a 22:30 (hora de Bolivia).',
     },
     {
-      id: 'datos-verificados',
+      id: 'pedido-sin-vueltas',
       index: '03',
-      title: 'Publicación gobernada por datos reales',
+      title: 'Elegís en segundos y pedís directo',
       description:
-        'Ningún precio, horario, reseña ni enlace a WhatsApp se activa sin confirmación del titular. Al aprobar la carta y el canal oficial, el sitio queda listo para producción.',
-      note: 'Validación automática antes de cada compilación a producción.',
+        'Sin registros ni formularios eternos: abrís WhatsApp al 64301298, confirmás tus combos y salsas del día, y coordinás consumo en mesa, recojo o entrega.',
+      note: 'Novedades y promociones por tiempo limitado en @firewingsbol.',
     },
   ] satisfies readonly BrandPillar[],
 } as const;
 
 export const contactContent = {
-  eyebrow: 'Ubicación y contacto',
-  heading: 'Un canal directo, claro y verificado con el negocio.',
-  lead: 'En esta versión privada de propuesta no se habilitan números ni enlaces externos sin autorización escrita. Al confirmar los datos oficiales con FireWings Tarija, este bloque activa el pedido directo.',
-  previewNoticeTitle: 'Modo propuesta conceptual (preview)',
-  previewNoticeBody:
-    'El botón de WhatsApp, la dirección de atención al público, los horarios en hora de Bolivia y los enlaces de redes o delivery se activan únicamente cuando el propietario valida cada dato.',
-  pendingChecklist: [
-    'Número oficial de WhatsApp autorizado y mensaje prellenado de pedido.',
-    'Dirección confirmada de atención en local o punto de recojo en Tarija.',
-    'Horarios vigentes de atención (zona horaria America/La_Paz).',
-    'Carta oficial con variedades de salsas, porciones y precios en bolivianos (Bs).',
-    'Logotipo vectorial y fotografías auténticas de los platos de FireWings.',
-  ] as const,
+  eyebrow: 'Ubicación y pedidos',
+  heading: 'Visitanos en Green Plaza o pedí directo por WhatsApp.',
+  lead: 'Estamos en el centro de Tarija listos para tu tarde y noche. Escribinos directo para conocer la carta del día, salsas disponibles y promociones vigentes.',
+  cardTitle: 'Pedí directo o vení a Green Plaza',
+  cardSubtitle:
+    'Confirmá combos, variedades de salsas y disponibilidad al instante por WhatsApp o mirá nuestras últimas novedades en Instagram.',
+  previewFootnote:
+    'Versión preview privada (noindex): los datos de contacto, ubicación y horario provienen de @firewingsbol. Las fotografías de platos y carta con precios completos se actualizan al confirmar el lanzamiento.',
 } as const;
 
 export const previewBannerContent = {
-  label: 'Propuesta conceptual (preview)',
+  label: 'Propuesta web (preview)',
   detail:
-    'Sitio privado no indexable. Precios, horarios, fotos y contacto oficial pendientes de validación con FireWings Tarija.',
+    'Demo privada no indexable con datos verificados de @firewingsbol. Fotos de platos referenciales y carta completa sujetas a aprobación final.',
 } as const;

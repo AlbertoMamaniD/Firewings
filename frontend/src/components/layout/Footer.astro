@@ -1,26 +1,33 @@
 ---
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+
+import BrandMark from '@/components/ui/BrandMark.astro';
 import Container from '@/components/ui/Container.astro';
 import type { NavItem, SiteMode } from '@/domain/business';
 
 interface Props {
   brandName: string;
   cityLabel: string;
+  address: string | null;
+  hoursLabel: string | null;
+  whatsappUrl: string | null;
+  instagramUrl: string | null;
   mode: SiteMode;
   navigation: readonly NavItem[];
 }
 
-const { brandName, cityLabel, mode, navigation } = Astro.props;
+const { brandName, cityLabel, address, hoursLabel, whatsappUrl, instagramUrl, mode, navigation } =
+  Astro.props;
 ---
 
 <footer class="site-footer">
   <Container>
     <div class="site-footer__grid">
       <div class="site-footer__brand">
-        <p class="site-footer__wordmark">FIREWINGS</p>
+        <BrandMark size="md" tagline="Alitas con sabor intenso" />
         <p class="type-body site-footer__desc">
-          {mode === 'preview'
-            ? `Propuesta web conceptual para ${brandName} (${cityLabel}). Sin recolección de datos personales, sin rastreadores y sin enlaces comerciales externos activos hasta validación del propietario.`
-            : `${brandName} — ${cityLabel}.`}
+          {address ? `${address} · ${cityLabel}.` : `${brandName} · ${cityLabel}.`}
+          {hoursLabel ? ` Horario publicado: ${hoursLabel}.` : ''}
         </p>
       </div>
 
@@ -37,22 +44,47 @@ const { brandName, cityLabel, mode, navigation } = Astro.props;
         </ul>
       </nav>
 
-      <div class="site-footer__meta">
-        <p class="type-eyebrow site-footer__heading">Estado del entregable</p>
-        <p class="type-caption site-footer__status">
-          {mode === 'preview'
-            ? 'Entorno privado de demostración (preview / noindex). Los precios, horarios, dirección de atención al público, fotografías oficiales y canal de WhatsApp se incorporan tras confirmación escrita del titular.'
-            : 'Sitio oficial verificado.'}
-        </p>
+      <div class="site-footer__channels">
+        <p class="type-eyebrow site-footer__heading">Canales oficiales</p>
+        <ul class="site-footer__list">
+          {whatsappUrl && (
+            <li>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="site-footer__link"
+              >
+                <span>WhatsApp · 64301298</span>
+                <ArrowUpRight size={15} stroke-width={2} aria-hidden="true" />
+              </a>
+            </li>
+          )}
+          {instagramUrl && (
+            <li>
+              <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="site-footer__link"
+              >
+                <span>Instagram · @firewingsbol</span>
+                <ArrowUpRight size={15} stroke-width={2} aria-hidden="true" />
+              </a>
+            </li>
+          )}
+        </ul>
       </div>
     </div>
 
     <div class="site-footer__bottom">
       <p class="type-caption">
-        {brandName} · {cityLabel} · Zona horaria America/La_Paz
+        {brandName} · {cityLabel} · Hora de Bolivia (America/La_Paz)
       </p>
       <p class="type-caption">
-        {mode === 'preview' ? 'Modo preview privado' : 'Producción autorizada'}
+        {mode === 'preview'
+          ? 'Propuesta web en modo preview (noindex) · Fotos de plato referenciales'
+          : 'Sitio oficial verificado'}
       </p>
     </div>
   </Container>
@@ -73,19 +105,15 @@ const { brandName, cityLabel, mode, navigation } = Astro.props;
 
   @media (min-width: 48rem) {
     .site-footer__grid {
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1.2fr);
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr) minmax(0, 1fr);
       gap: var(--space-10);
     }
   }
 
-  .site-footer__wordmark {
-    margin: 0 0 var(--space-3);
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.75rem;
-    line-height: 1;
-    letter-spacing: 0.02em;
-    color: var(--color-text);
+  .site-footer__brand {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
   }
 
   .site-footer__desc {
@@ -109,6 +137,7 @@ const { brandName, cityLabel, mode, navigation } = Astro.props;
   .site-footer__link {
     display: inline-flex;
     align-items: center;
+    gap: var(--space-2);
     min-height: 2.75rem;
     color: var(--color-text-muted);
     text-decoration: none;
@@ -119,11 +148,6 @@ const { brandName, cityLabel, mode, navigation } = Astro.props;
     .site-footer__link:hover {
       color: var(--color-text);
     }
-  }
-
-  .site-footer__status {
-    margin: 0;
-    color: var(--color-text-muted);
   }
 
   .site-footer__bottom {

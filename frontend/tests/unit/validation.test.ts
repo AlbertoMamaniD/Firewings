@@ -23,7 +23,7 @@ describe('site configuration', () => {
 describe('URL and WhatsApp validators', () => {
   it('accepts safe HTTPS URLs and rejects unsafe protocols or disallowed hosts', () => {
     expect(isSafeHttpsUrl('https://firewingstarija.com')).toBe(true);
-    expect(isSafeHttpsUrl('https://www.instagram.com/firewings', ['instagram.com'])).toBe(true);
+    expect(isSafeHttpsUrl('https://www.instagram.com/firewingsbol/', ['instagram.com'])).toBe(true);
     expect(isSafeHttpsUrl('https://evil.example/instagram.com', ['instagram.com'])).toBe(false);
     expect(isSafeHttpsUrl('http://firewingstarija.com')).toBe(false);
     expect(isSafeHttpsUrl('javascript:alert(1)')).toBe(false);
@@ -31,8 +31,8 @@ describe('URL and WhatsApp validators', () => {
   });
 
   it('normalizes valid Bolivian WhatsApp numbers without symbols and rejects invalid ones', () => {
+    expect(normalizeWhatsAppNumber('+591 64301298')).toBe('59164301298');
     expect(normalizeWhatsAppNumber('+591 700-12345')).toBe('59170012345');
-    expect(normalizeWhatsAppNumber('591 6379 9193')).toBe('59163799193');
     expect(normalizeWhatsAppNumber('591 4664 1234')).toBeNull();
     expect(normalizeWhatsAppNumber('00000000')).toBeNull();
     expect(normalizeWhatsAppNumber('abc')).toBeNull();
@@ -47,7 +47,7 @@ describe('URL and WhatsApp validators', () => {
 });
 
 describe('release gate rules', () => {
-  it('allows current FireWings profile in preview mode with explicit warnings', () => {
+  it('allows current Fire Wings profile in preview mode with asset approval warnings', () => {
     const result = validateReleaseGate({
       mode: 'preview',
       siteUrl: null,
@@ -60,7 +60,7 @@ describe('release gate rules', () => {
     expect(result.warnings.length).toBeGreaterThan(0);
   });
 
-  it('blocks production mode for the current unverified FireWings profile', () => {
+  it('blocks production mode until owner approval, vector logo, and real photography are confirmed', () => {
     const result = validateReleaseGate({
       mode: 'production',
       siteUrl: 'https://firewingstarija.com',
@@ -69,7 +69,7 @@ describe('release gate rules', () => {
     });
 
     expect(result.valid).toBe(false);
-    expect(result.errors.length).toBeGreaterThanOrEqual(4);
+    expect(result.errors.length).toBeGreaterThanOrEqual(3);
     expect(() =>
       assertReleaseGate({
         mode: 'production',

@@ -15,9 +15,11 @@ export interface BusinessProfile {
   readonly name: string;
   readonly displayCity: string;
   readonly timezone: 'America/La_Paz';
+  readonly slogan: VerifiedField<string>;
   readonly sector: VerifiedField<BusinessSector>;
   readonly location: VerifiedField<string>;
   readonly address: VerifiedField<string>;
+  readonly mapsUrl: VerifiedField<string>;
   readonly whatsapp: VerifiedField<string>;
   readonly whatsappPrefillText: VerifiedField<string>;
   readonly instagram: VerifiedField<string>;
@@ -35,7 +37,9 @@ export interface OfferItem {
   readonly eyebrow: string;
   readonly title: string;
   readonly summary: string;
+  readonly components: readonly string[];
   readonly highlights: readonly string[];
+  readonly whatsappQuery: string;
   readonly priceBobCents: VerifiedField<number>;
   readonly imageKey: OfferImageKey;
   readonly imageAlt: string;
@@ -48,6 +52,13 @@ export interface BrandPillar {
   readonly title: string;
   readonly description: string;
   readonly note: string;
+}
+
+export interface SignatureFeature {
+  readonly id: string;
+  readonly icon: 'flame' | 'utensils' | 'map-pin' | 'message-circle';
+  readonly title: string;
+  readonly detail: string;
 }
 
 export interface FaqItem {

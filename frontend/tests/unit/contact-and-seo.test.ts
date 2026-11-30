@@ -8,31 +8,33 @@ import { syntheticConflictProfile, syntheticVerifiedProfile } from '../fixtures/
 
 describe('contact link builders', () => {
   it('returns null for unverified or conflicting WhatsApp numbers', () => {
-    expect(
-      buildWhatsAppUrl(businessProfile.whatsapp, businessProfile.whatsappPrefillText),
-    ).toBeNull();
     expect(buildWhatsAppUrl(syntheticConflictProfile.whatsapp)).toBeNull();
+    expect(
+      buildWhatsAppUrl({ value: null, status: 'unverified', sourceIds: [], checkedAt: null }),
+    ).toBeNull();
   });
 
-  it('builds a properly encoded wa.me URL for a verified number', () => {
-    const url = buildWhatsAppUrl(
+  it('builds a properly encoded wa.me URL for verified official Fire Wings WhatsApp', () => {
+    const officialUrl = buildWhatsAppUrl(
+      businessProfile.whatsapp,
+      businessProfile.whatsappPrefillText,
+    );
+    expect(officialUrl).toMatch(/^https:\/\/wa\.me\/59164301298\?text=/);
+
+    const customUrl = buildWhatsAppUrl(
       syntheticVerifiedProfile.whatsapp,
       syntheticVerifiedProfile.whatsappPrefillText,
+      'Consulta por combos de alitas',
     );
-
-    expect(url).toBe(
-      'https://wa.me/59170012345?text=Hola%20FireWings%2C%20quisiera%20consultar%20por%20las%20alitas%20disponibles.',
-    );
+    expect(customUrl).toBe('https://wa.me/59170012345?text=Consulta%20por%20combos%20de%20alitas');
   });
 
   it('builds verified external social URLs only when host matches allowlist', () => {
-    expect(buildVerifiedExternalUrl(syntheticVerifiedProfile.instagram, ['instagram.com'])).toBe(
-      'https://www.instagram.com/firewingstarija_fixture',
+    expect(buildVerifiedExternalUrl(businessProfile.instagram, ['instagram.com'])).toBe(
+      'https://www.instagram.com/firewingsbol/',
     );
-    expect(
-      buildVerifiedExternalUrl(syntheticVerifiedProfile.instagram, ['facebook.com']),
-    ).toBeNull();
-    expect(buildVerifiedExternalUrl(businessProfile.instagram, ['instagram.com'])).toBeNull();
+    expect(buildVerifiedExternalUrl(businessProfile.instagram, ['facebook.com'])).toBeNull();
+    expect(buildVerifiedExternalUrl(businessProfile.facebook, ['facebook.com'])).toBeNull();
   });
 });
 
@@ -42,7 +44,7 @@ describe('SEO metadata and JSON-LD builders', () => {
       mode: 'preview',
       siteUrl: 'https://firewingstarija.com',
       pathname: '/',
-      title: 'FireWings Tarija — Propuesta',
+      title: 'Fire Wings Tarija — Propuesta',
       description: 'Descripción conceptual.',
     });
 
@@ -55,8 +57,8 @@ describe('SEO metadata and JSON-LD builders', () => {
       mode: 'production',
       siteUrl: 'https://firewingstarija.com',
       pathname: '/',
-      title: 'FireWings Tarija',
-      description: 'Alitas crocantes en Tarija.',
+      title: 'Fire Wings Tarija',
+      description: 'Alitas con sabor intenso en Tarija.',
     });
 
     expect(meta.robots).toBe('index, follow');
@@ -75,7 +77,7 @@ describe('SEO metadata and JSON-LD builders', () => {
     expect(jsonLd).not.toBeNull();
     expect(jsonLd?.['@type']).toBe('FastFoodRestaurant');
     expect(jsonLd?.address?.addressLocality).toBe('Tarija');
-    expect(jsonLd?.sameAs).toEqual(['https://www.instagram.com/firewingstarija_fixture']);
+    expect(jsonLd?.sameAs).toEqual(['https://www.instagram.com/firewingsbol']);
     expect(jsonLd).not.toHaveProperty('aggregateRating');
     expect(jsonLd).not.toHaveProperty('priceRange');
   });

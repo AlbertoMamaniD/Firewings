@@ -1,10 +1,11 @@
 ---
+import { Image } from 'astro:assets';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 import Clock from '@lucide/astro/icons/clock';
 import MapPin from '@lucide/astro/icons/map-pin';
 import MessageSquare from '@lucide/astro/icons/message-square';
-import ShieldCheck from '@lucide/astro/icons/shield-check';
 
+import firewingsEmblem from '@/assets/brand/firewings-emblem.png';
 import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
@@ -19,10 +20,10 @@ interface Props {
   profile: BusinessProfile;
   whatsappUrl: string | null;
   instagramUrl: string | null;
-  facebookUrl: string | null;
-  previewNoticeTitle: string;
-  previewNoticeBody: string;
-  pendingChecklist: readonly string[];
+  mapsUrl: string | null;
+  cardTitle: string;
+  cardSubtitle: string;
+  previewFootnote: string;
 }
 
 const {
@@ -33,17 +34,18 @@ const {
   profile,
   whatsappUrl,
   instagramUrl,
-  facebookUrl,
-  previewNoticeTitle,
-  previewNoticeBody,
-  pendingChecklist,
+  mapsUrl,
+  cardTitle,
+  cardSubtitle,
+  previewFootnote,
 } = Astro.props;
 
 const verifiedAddress = isVerified(profile.address) ? profile.address.value : null;
 const verifiedHours = isVerified(profile.hours) ? profile.hours.value : null;
+const verifiedPhone = isVerified(profile.whatsapp) ? profile.whatsapp.value : null;
 ---
 
-<section id="contacto" class="contact-section" aria-labelledby="contacto-heading">
+<section id="ubicacion" class="contact-section" aria-labelledby="ubicacion-heading">
   <Container>
     <div class="contact-section__grid">
       <div class="contact-section__main">
@@ -51,7 +53,7 @@ const verifiedHours = isVerified(profile.hours) ? profile.hours.value : null;
           eyebrow={eyebrow}
           title={heading}
           lead={lead}
-          headingId="contacto-heading"
+          headingId="ubicacion-heading"
           surface="dark"
         />
 
@@ -59,19 +61,32 @@ const verifiedHours = isVerified(profile.hours) ? profile.hours.value : null;
           <div class="contact-detail">
             <dt>
               <MapPin size={18} stroke-width={2} aria-hidden="true" class="contact-detail__icon" />
-              <span>Ubicación</span>
+              <span>Dirección en Tarija</span>
             </dt>
             <dd>
-              {verifiedAddress
-                ? `${verifiedAddress}, ${profile.displayCity}`
-                : `${profile.displayCity} — dirección exacta de atención al público por confirmar con el propietario.`}
+              <p class="contact-detail__value">
+                {verifiedAddress
+                  ? `${verifiedAddress}, ${profile.displayCity}`
+                  : `${profile.displayCity} — dirección por confirmar.`}
+              </p>
+              {mapsUrl && (
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-inline-link"
+                >
+                  <span>Abrir ubicación en Google Maps</span>
+                  <ArrowUpRight size={15} stroke-width={2} aria-hidden="true" />
+                </a>
+              )}
             </dd>
           </div>
 
           <div class="contact-detail">
             <dt>
               <Clock size={18} stroke-width={2} aria-hidden="true" class="contact-detail__icon" />
-              <span>Horarios ({profile.timezone})</span>
+              <span>Horario de atención</span>
             </dt>
             <dd>
               {verifiedHours ? (
@@ -81,7 +96,7 @@ const verifiedHours = isVerified(profile.hours) ? profile.hours.value : null;
                   ))}
                 </ul>
               ) : (
-                'Horarios vigentes pendientes de confirmación oficial antes de publicar.'
+                'Horario pendiente de confirmación.'
               )}
             </dd>
           </div>
@@ -94,65 +109,54 @@ const verifiedHours = isVerified(profile.hours) ? profile.hours.value : null;
                 aria-hidden="true"
                 class="contact-detail__icon"
               />
-              <span>Canal de pedidos</span>
+              <span>WhatsApp directo</span>
             </dt>
             <dd>
-              {whatsappUrl ? (
-                <div class="contact-cta">
-                  <Button href={whatsappUrl} variant="primary" external>
-                    <span>Pedir por WhatsApp</span>
-                    <ArrowUpRight size={18} stroke-width={2} aria-hidden="true" />
-                  </Button>
-                </div>
-              ) : (
-                'Enlace de WhatsApp desactivado en modo preview hasta recibir autorización escrita del número oficial.'
-              )}
+              <p class="contact-detail__value contact-detail__phone">
+                {verifiedPhone ?? 'Número oficial pendiente de confirmación.'}
+              </p>
             </dd>
           </div>
         </dl>
-
-        {(instagramUrl || facebookUrl) && (
-          <div class="contact-socials" aria-label="Redes sociales verificadas">
-            {instagramUrl && (
-              <Button href={instagramUrl} variant="secondary" surface="dark" external>
-                <span>Instagram oficial</span>
-                <ArrowUpRight size={18} stroke-width={2} aria-hidden="true" />
-              </Button>
-            )}
-            {facebookUrl && (
-              <Button href={facebookUrl} variant="secondary" surface="dark" external>
-                <span>Facebook oficial</span>
-                <ArrowUpRight size={18} stroke-width={2} aria-hidden="true" />
-              </Button>
-            )}
-          </div>
-        )}
       </div>
 
-      {mode === 'preview' && (
-        <aside class="readiness-panel" aria-labelledby="readiness-title" data-reveal>
-          <div class="readiness-panel__header">
-            <ShieldCheck
-              size={22}
-              stroke-width={2}
-              aria-hidden="true"
-              class="readiness-panel__icon"
-            />
-            <h3 id="readiness-title" class="type-h3 readiness-panel__title">
-              {previewNoticeTitle}
-            </h3>
-          </div>
-          <p class="type-body readiness-panel__body">{previewNoticeBody}</p>
-          <p class="type-eyebrow readiness-panel__subtitle">
-            Datos necesarios para activar producción
-          </p>
-          <ul class="readiness-panel__list">
-            {pendingChecklist.map((item) => (
-              <li>{item}</li>
-            ))}
-          </ul>
-        </aside>
-      )}
+      <aside class="brand-card" aria-labelledby="brand-card-title" data-reveal>
+        <div class="brand-card__emblem-wrap">
+          <Image
+            src={firewingsEmblem}
+            alt="Emblema oficial de Fire Wings Tarija"
+            width={96}
+            height={96}
+            loading="eager"
+            decoding="async"
+            class="brand-card__emblem"
+          />
+        </div>
+
+        <p class="type-eyebrow brand-card__eyebrow">Alitas con sabor intenso</p>
+        <h3 id="brand-card-title" class="type-h3 brand-card__title">
+          {cardTitle}
+        </h3>
+        <p class="type-body brand-card__subtitle">{cardSubtitle}</p>
+
+        <div class="brand-card__actions">
+          {whatsappUrl && (
+            <Button href={whatsappUrl} variant="primary" external class="w-full">
+              <span>Pedir por WhatsApp</span>
+              <ArrowUpRight size={18} stroke-width={2} aria-hidden="true" />
+            </Button>
+          )}
+
+          {instagramUrl && (
+            <Button href={instagramUrl} variant="secondary" surface="dark" external class="w-full">
+              <span>Ver @firewingsbol en Instagram</span>
+              <ArrowUpRight size={18} stroke-width={2} aria-hidden="true" />
+            </Button>
+          )}
+        </div>
+
+        {mode === 'preview' && <p class="type-caption brand-card__note">{previewFootnote}</p>}
+      </aside>
     </div>
   </Container>
 </section>
@@ -171,7 +175,7 @@ const verifiedHours = isVerified(profile.hours) ? profile.hours.value : null;
 
   @media (min-width: 64rem) {
     .contact-section__grid {
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
       gap: var(--space-12);
     }
   }
@@ -211,75 +215,115 @@ const verifiedHours = isVerified(profile.hours) ? profile.hours.value : null;
   }
 
   .contact-detail dd {
+    display: grid;
+    gap: var(--space-2);
     margin: 0;
     color: var(--color-text-muted);
     max-width: 58ch;
   }
 
-  .contact-hours {
+  .contact-detail__value {
     margin: 0;
-    padding-left: var(--space-4);
+    color: var(--color-text);
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+
+  .contact-detail__phone {
     font-variant-numeric: tabular-nums;
   }
 
-  .contact-cta {
-    padding-top: var(--space-2);
+  .contact-hours {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-text);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
   }
 
-  .contact-socials {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
+  .contact-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    width: fit-content;
+    min-height: 2.75rem;
+    color: var(--color-brand-gold);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
   }
 
-  .readiness-panel {
+  @media (hover: hover) and (pointer: fine) {
+    .contact-inline-link:hover {
+      color: var(--color-accent-hover);
+    }
+  }
+
+  .brand-card {
     display: grid;
     gap: var(--space-4);
     padding: var(--space-6);
-    border-radius: var(--radius-md);
-    border: 1px solid var(--color-border);
-    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgb(245 185 82 / 0.35);
+    background: linear-gradient(
+      160deg,
+      var(--color-brand-crimson-deep) 0%,
+      var(--color-surface) 58%
+    );
+    box-shadow: var(--shadow-surface);
   }
 
   @media (min-width: 64rem) {
-    .readiness-panel {
+    .brand-card {
       padding: var(--space-8);
     }
   }
 
-  .readiness-panel__header {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
+  .brand-card__emblem-wrap {
+    display: inline-flex;
+    width: 6rem;
+    height: 6rem;
+    border-radius: var(--radius-pill);
+    padding: 0.25rem;
+    background-color: rgb(15 13 12 / 0.72);
+    border: 1px solid rgb(245 185 82 / 0.55);
   }
 
-  .readiness-panel__icon {
-    color: var(--color-accent);
-    flex-shrink: 0;
+  .brand-card__emblem {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-pill);
+    object-fit: cover;
   }
 
-  .readiness-panel__title {
+  .brand-card__eyebrow {
+    margin: 0;
+    color: var(--color-brand-gold);
+  }
+
+  .brand-card__title {
     margin: 0;
     color: var(--color-text);
   }
 
-  .readiness-panel__body {
+  .brand-card__subtitle {
     margin: 0;
     color: var(--color-text-muted);
   }
 
-  .readiness-panel__subtitle {
-    margin: var(--space-2) 0 0;
-    color: var(--color-accent);
-  }
-
-  .readiness-panel__list {
+  .brand-card__actions {
     display: grid;
     gap: var(--space-3);
-    margin: 0;
-    padding-left: var(--space-5);
-    color: var(--color-text);
-    font-size: 0.9375rem;
-    line-height: 1.55;
+    padding-top: var(--space-2);
+  }
+
+  .brand-card__note {
+    margin: var(--space-2) 0 0;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border-subtle);
+    color: var(--color-text-muted);
   }
 </style>

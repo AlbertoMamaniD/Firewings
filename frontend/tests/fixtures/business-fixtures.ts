@@ -4,9 +4,15 @@ import type { BusinessProfile } from '@/domain/business';
  * Synthetic fixtures exclusively for unit tests. Never imported into public site content.
  */
 export const syntheticVerifiedProfile: BusinessProfile = {
-  name: 'FireWings Tarija (Test Fixture)',
+  name: 'Fire Wings Tarija (Test Fixture)',
   displayCity: 'Tarija, Bolivia',
   timezone: 'America/La_Paz',
+  slogan: {
+    value: 'Alitas con sabor intenso',
+    status: 'verified',
+    sourceIds: ['owner-confirmation-fixture'],
+    checkedAt: '2026-11-30',
+  },
   sector: {
     value: 'food',
     status: 'verified',
@@ -20,7 +26,13 @@ export const syntheticVerifiedProfile: BusinessProfile = {
     checkedAt: '2026-11-30',
   },
   address: {
-    value: 'Zona Central, Calle Ejemplo 123',
+    value: "Green Plaza, Calle Bolívar entre O'Connor y Junín",
+    status: 'verified',
+    sourceIds: ['owner-confirmation-fixture'],
+    checkedAt: '2026-11-30',
+  },
+  mapsUrl: {
+    value: 'https://www.google.com/maps/search/?api=1&query=Green+Plaza+Tarija',
     status: 'verified',
     sourceIds: ['owner-confirmation-fixture'],
     checkedAt: '2026-11-30',
@@ -32,13 +44,13 @@ export const syntheticVerifiedProfile: BusinessProfile = {
     checkedAt: '2026-11-30',
   },
   whatsappPrefillText: {
-    value: 'Hola FireWings, quisiera consultar por las alitas disponibles.',
+    value: 'Hola Fire Wings, quisiera consultar por las alitas disponibles.',
     status: 'verified',
     sourceIds: ['owner-confirmation-fixture'],
     checkedAt: '2026-11-30',
   },
   instagram: {
-    value: 'https://www.instagram.com/firewingstarija_fixture',
+    value: 'https://www.instagram.com/firewingsbol',
     status: 'verified',
     sourceIds: ['owner-confirmation-fixture'],
     checkedAt: '2026-11-30',
@@ -56,7 +68,7 @@ export const syntheticVerifiedProfile: BusinessProfile = {
     checkedAt: null,
   },
   hours: {
-    value: ['Mar-Dom: 18:00 - 23:00'],
+    value: ['17:30 a 22:30'],
     status: 'verified',
     sourceIds: ['owner-confirmation-fixture'],
     checkedAt: '2026-11-30',

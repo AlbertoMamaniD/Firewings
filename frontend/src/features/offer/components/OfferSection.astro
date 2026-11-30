@@ -6,7 +6,8 @@ import friesImage from '@/assets/images/offer-fries-concept.jpg';
 import wingsImage from '@/assets/images/offer-wings-concept.jpg';
 import Container from '@/components/ui/Container.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
-import type { OfferImageKey, OfferItem } from '@/domain/business';
+import type { OfferImageKey, OfferItem, VerifiedField } from '@/domain/business';
+import { buildWhatsAppUrl } from '@/features/contact/contact-link';
 
 import OfferCard from './OfferCard.astro';
 
@@ -15,9 +16,10 @@ interface Props {
   heading: string;
   lead: string;
   items: readonly OfferItem[];
+  whatsappField: VerifiedField<string>;
 }
 
-const { eyebrow, heading, lead, items } = Astro.props;
+const { eyebrow, heading, lead, items, whatsappField } = Astro.props;
 
 const imageMap: Record<OfferImageKey, ImageMetadata> = {
   wings: wingsImage,
@@ -26,20 +28,24 @@ const imageMap: Record<OfferImageKey, ImageMetadata> = {
 };
 ---
 
-<section id="propuesta" class="offer-section" aria-labelledby="propuesta-heading">
+<section id="carta" class="offer-section" aria-labelledby="carta-heading">
   <Container>
     <div class="offer-section__inner">
       <SectionHeading
         eyebrow={eyebrow}
         title={heading}
         lead={lead}
-        headingId="propuesta-heading"
+        headingId="carta-heading"
         surface="dark"
       />
 
       <div class="offer-grid">
         {items.map((item) => (
-          <OfferCard item={item} image={imageMap[item.imageKey]} />
+          <OfferCard
+            item={item}
+            image={imageMap[item.imageKey]}
+            orderHref={buildWhatsAppUrl(whatsappField, undefined, item.whatsappQuery)}
+          />
         ))}
       </div>
     </div>
@@ -50,7 +56,6 @@ const imageMap: Record<OfferImageKey, ImageMetadata> = {
   .offer-section {
     padding-block: var(--section-py);
     background-color: var(--color-bg);
-    border-top: 1px solid var(--color-border-subtle);
   }
 
   .offer-section__inner {

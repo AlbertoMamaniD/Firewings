@@ -1,23 +1,26 @@
 import type { OfferItem } from '@/domain/business';
 
 export const offerSectionContent = {
-  eyebrow: 'Estructura de carta',
-  heading: 'Tres líneas claras para decidir rápido.',
-  lead: 'La arquitectura de oferta organiza las categorías principales confirmadas del rubro —alitas, papas y opciones para compartir— con espacio reservado para salsas, porciones y precios reales en Bs.',
+  eyebrow: 'La carta',
+  heading: 'Alitas, papas y combos hechos para compartir.',
+  lead: 'Elegí cómo querés disfrutar Fire Wings hoy. Consultá por WhatsApp las variedades de salsas, porciones y promociones vigentes del día.',
 } as const;
 
 export const offerItems: readonly OfferItem[] = [
   {
-    id: 'alitas-glaseadas',
-    eyebrow: 'Línea principal',
-    title: 'Alitas de pollo y salsas',
+    id: 'combos-de-alitas',
+    eyebrow: 'Especialidad de la casa',
+    title: 'Combos de alitas glaseadas',
     summary:
-      'Bloque protagonista para presentar porciones individuales o medianas, nivel de picante y selección de salsas disponibles en el local.',
+      'Nuestra combinación insignia: alitas crocantes con salsa intensa acompañadas de papas fritas rústicas, bastones de zanahoria y dips.',
+    components: ['Alitas glaseadas', 'Papas rústicas', 'Bastones de zanahoria', 'Salsas'],
     highlights: [
-      'Espacio para porciones confirmadas (ej. unidad, media o completa según carta real)',
-      'Etiquetas claras para variedad de salsas e intensidad',
-      'Precio oficial en bolivianos visible solo tras validación',
+      'Preparadas al momento para conservar la textura crocante',
+      'Salsas de la casa disponibles según carta del día',
+      'Ideal para disfrutar en mesa en Green Plaza o pedir a casa',
     ],
+    whatsappQuery:
+      'Hola Fire Wings Tarija, quiero consultar los combos de alitas, salsas y precios de hoy.',
     priceBobCents: {
       value: null,
       status: 'unverified',
@@ -30,16 +33,19 @@ export const offerItems: readonly OfferItem[] = [
     isConceptualImage: true,
   },
   {
-    id: 'papas-y-acompanamientos',
-    eyebrow: 'Acompañamientos',
-    title: 'Papas fritas y salsas aparte',
+    id: 'papas-y-salsas',
+    eyebrow: 'Guarniciones y dips',
+    title: 'Papas rústicas y salsas aparte',
     summary:
-      'Presentación directa de guarniciones crocantes y dips adicionales que complementan cada pedido tanto en local como en entrega a domicilio.',
+      'Papas doradas de corte grueso sazonadas al punto justo, pensadas para acompañar cada porción con dips extra de la casa.',
+    components: ['Papas sazonadas', 'Dips de la casa', 'Bastones frescos'],
     highlights: [
-      'Detalle de porciones de papas sazonadas y extras reales',
-      'Aclaración de salsas incluidas o adicionales según carta',
-      'Descripción breve pensada para lectura rápida en móvil',
+      'Papas crocantes ideales para sumar a cualquier pedido',
+      'Opciones de salsas adicionales para combinar sabores',
+      'Porciones pensadas tanto para individual como para mesa',
     ],
+    whatsappQuery:
+      'Hola Fire Wings Tarija, quiero consultar porciones de papas y salsas disponibles hoy.',
     priceBobCents: {
       value: null,
       status: 'unverified',
@@ -53,15 +59,18 @@ export const offerItems: readonly OfferItem[] = [
   },
   {
     id: 'combos-para-compartir',
-    eyebrow: 'Para grupo o noche en casa',
-    title: 'Porciones y combos para compartir',
+    eyebrow: 'Para amigos y familia',
+    title: 'Opciones y promos para compartir',
     summary:
-      'Sección dedicada a combinaciones de alitas, papas y acompañamientos ideales para pedidos grupales en Tarija o entregas por delivery.',
+      'Combinaciones de varios combos o bandejas para mesa en Green Plaza y noches en casa. Preguntá por nuestras promociones por tiempo limitado.',
+    components: ['Varios sabores', 'Papas para compartir', 'Salsas surtidas'],
     highlights: [
-      'Resumen escaneable de lo que incluye cada combinación real',
-      'Indicación clara de consumo en local, recojo o delivery confirmado',
-      'Acceso directo al botón de consulta por WhatsApp al activarse',
+      'Combiná distintos glaseados en un mismo pedido',
+      'Promociones especiales anunciadas en @firewingsbol',
+      'Coordinación rápida para recojo en local o entrega',
     ],
+    whatsappQuery:
+      'Hola Fire Wings Tarija, quiero consultar las opciones y promociones vigentes para compartir.',
     priceBobCents: {
       value: null,
       status: 'unverified',

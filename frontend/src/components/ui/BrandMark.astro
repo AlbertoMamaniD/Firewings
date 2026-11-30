@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+
+import firewingsEmblem from '@/assets/brand/firewings-emblem.png';
+
+interface Props {
+  href?: string;
+  size?: 'sm' | 'md';
+  tagline?: string;
+  includeHomeHint?: boolean;
+}
+
+const { href, size = 'sm', tagline = 'Sabor intenso', includeHomeHint = false } = Astro.props;
+const px = size === 'md' ? 52 : 44;
+---
+
+{href ? (
+  <a href={href} class:list={['brand-lockup', `brand-lockup--${size}`]}>
+    <Image
+      src={firewingsEmblem}
+      alt=""
+      width={px}
+      height={px}
+      loading="eager"
+      decoding="sync"
+      class="brand-lockup__emblem"
+      aria-hidden="true"
+    />
+    <span class="brand-lockup__text">
+      <span class="brand-lockup__word">FIREWINGS</span>
+      <span class="brand-lockup__tagline">{tagline}</span>
+    </span>
+    {includeHomeHint && <span class="sr-only"> — Inicio</span>}
+  </a>
+) : (
+  <div class:list={['brand-lockup', `brand-lockup--${size}`]}>
+    <Image
+      src={firewingsEmblem}
+      alt="Emblema oficial de Fire Wings Tarija"
+      width={px}
+      height={px}
+      loading="eager"
+      decoding="async"
+      class="brand-lockup__emblem"
+    />
+    <span class="brand-lockup__text">
+      <span class="brand-lockup__word">FIREWINGS</span>
+      <span class="brand-lockup__tagline">{tagline}</span>
+    </span>
+  </div>
+)}
+
+<style>
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 2.75rem;
+    text-decoration: none;
+    color: var(--color-text);
+  }
+
+  .brand-lockup__emblem {
+    flex-shrink: 0;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgb(245 185 82 / 0.45);
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.4);
+  }
+
+  .brand-lockup__text {
+    display: grid;
+    gap: 0.125rem;
+  }
+
+  .brand-lockup__word {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: 0.03em;
+    line-height: 0.95;
+    color: var(--color-text);
+  }
+
+  .brand-lockup--md .brand-lockup__word {
+    font-size: 1.75rem;
+  }
+
+  .brand-lockup__tagline {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-brand-gold);
+    line-height: 1.1;
+  }
+</style>

@@ -2,33 +2,33 @@ import type { FaqItem } from '@/domain/business';
 
 export const faqSectionContent = {
   eyebrow: 'Preguntas frecuentes',
-  heading: 'Detalles claros sobre esta propuesta y su paso a producción.',
-  lead: 'Respuestas directas sobre cómo funciona el sitio actual en modo preview y qué se incorpora al momento de aprobar el lanzamiento oficial.',
+  heading: 'Todo lo que necesitás saber antes de pedir.',
+  lead: 'Información directa sobre nuestra ubicación en Tarija, horario habitual y cómo consultar la carta vigente.',
 } as const;
 
 export const faqItems: readonly FaqItem[] = [
   {
-    id: 'faq-preview-vs-oficial',
-    question: '¿Esta página es el sitio oficial en operación de FireWings Tarija?',
+    id: 'faq-ubicacion',
+    question: '¿Dónde queda Fire Wings en Tarija?',
     answer:
-      'No todavía. Esta es una propuesta comercial privada en modo preview construida para presentar la dirección visual, la estructura de contenido y el rendimiento técnico. Ningún enlace de pedido externo se activa hasta contar con confirmación del propietario.',
+      "Estamos ubicados en Green Plaza (Mini Golf & Food), sobre Calle Bolívar entre O'Connor y Junín, en Tarija, Bolivia. Podés abrir la ruta directa desde el enlace de Google Maps en la sección de ubicación.",
   },
   {
-    id: 'faq-precios-horarios',
-    question: '¿Por qué no aparecen precios, horarios ni número de WhatsApp activo?',
+    id: 'faq-horario',
+    question: '¿En qué horario atienden?',
     answer:
-      'Por rigor y respeto a la marca: el proyecto bloquea automáticamente la publicación de precios en Bs, horarios y enlaces de WhatsApp que no hayan sido verificados directamente por FireWings Tarija. Una vez entregados, se cargan en una sola fuente de contenido tipada.',
+      'Nuestro horario publicado es de 17:30 a 22:30 (hora de Bolivia). Te recomendamos escribir por WhatsApp al 64301298 o revisar @firewingsbol en Instagram para confirmar días especiales o disponibilidad del día.',
   },
   {
-    id: 'faq-como-se-pide',
-    question: '¿Cómo funcionará el pedido cuando el sitio pase a producción?',
+    id: 'faq-pedido-whatsapp',
+    question: '¿Cómo hago un pedido para llevar o delivery?',
     answer:
-      'Al confirmarse el número comercial autorizado, el botón principal abre directamente una conversación en WhatsApp con un mensaje corto prellenado para consultar o coordinar el pedido sin instalar aplicaciones ni llenar formularios largos.',
+      'Tocá cualquier botón de «Pedir por WhatsApp» para abrir conversación directa al +591 64301298. Allí te pasamos la carta del día, elegís porciones y salsas, y coordinás recojo en Green Plaza o entrega.',
   },
   {
-    id: 'faq-fotos-marca',
-    question: '¿Las fotografías mostradas corresponden a platos reales del local?',
+    id: 'faq-promos-y-salsas',
+    question: '¿Dónde veo los precios y promociones vigentes hoy?',
     answer:
-      'No. Las imágenes actuales están etiquetadas como material conceptual de dirección de arte para ilustrar encuadre, iluminación y contraste. Antes de publicar en producción, se reemplazan por fotografías reales y el logotipo oficial de FireWings.',
+      'Las promociones por tiempo limitado se publican en @firewingsbol en Instagram y la carta con precios vigentes en bolivianos (Bs) se confirma al instante por WhatsApp antes de preparar tu pedido.',
   },
 ];
