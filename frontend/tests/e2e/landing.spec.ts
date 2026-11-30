@@ -64,8 +64,8 @@ test.describe('Fire Wings Tarija landing', () => {
     expect(await mapsLinks.count()).toBeGreaterThanOrEqual(2);
     await expect(mapsLinks.first()).toHaveAttribute('rel', 'noopener noreferrer');
 
-    // Verify all 3 official Reels are embedded in-page with lazy loading and descriptive titles
-    for (const shortcode of ['DYYQBRPA72q', 'DaG0oNQsPIQ', 'DL3ckfCRFx1']) {
+    // Verify inline-playable official Reels are embedded in-page with lazy loading and descriptive titles
+    for (const shortcode of ['DYYQBRPA72q', 'DaG0oNQsPIQ']) {
       const iframe = page.locator(
         `iframe[src="https://www.instagram.com/reel/${shortcode}/embed/"]`,
       );

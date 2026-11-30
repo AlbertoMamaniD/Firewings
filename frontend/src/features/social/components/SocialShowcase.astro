@@ -51,8 +51,6 @@ const { heading, lead, ctaLabel, reelsUrl, cards } = Astro.props;
                 <div class="reel-frame__viewport">
                   <iframe
                     src={embedSrc}
-                    width="100%"
-                    height="640"
                     title={`Reel oficial de Fire Wings Tarija: ${card.title}`}
                     loading="lazy"
                     allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
@@ -107,18 +105,16 @@ const { heading, lead, ctaLabel, reelsUrl, cards } = Astro.props;
     display: grid;
     gap: var(--space-6);
     grid-template-columns: minmax(0, 1fr);
+    max-width: 58rem;
+    margin-inline: auto;
+    width: 100%;
     align-items: stretch;
   }
 
   @media (min-width: 48rem) {
     .social-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .social-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-8);
     }
   }
 
@@ -167,23 +163,26 @@ const { heading, lead, ctaLabel, reelsUrl, cards } = Astro.props;
     color: var(--color-text);
   }
 
+  /*
+   * Instagram /embed/ renders a fixed 54px white top bar, an exact 4:5 video stage,
+   * and a ~130px white footer. Clipping the 4:5 stage cleanly eliminates all white chrome
+   * and internal vertical scrollbars across 320px-1920px viewports.
+   */
   .reel-frame__viewport {
+    position: relative;
     width: 100%;
-    height: 36rem;
+    aspect-ratio: 4 / 5;
     background-color: var(--color-bg);
     overflow: hidden;
   }
 
-  @media (min-width: 40rem) {
-    .reel-frame__viewport {
-      height: 41.5rem;
-    }
-  }
-
   .reel-frame__iframe {
+    position: absolute;
+    top: -55px;
+    left: -1px;
     display: block;
-    width: 100%;
-    height: 100%;
+    width: calc(100% + 2px);
+    height: calc(100% + 220px);
     border: 0;
     background-color: var(--color-bg);
   }

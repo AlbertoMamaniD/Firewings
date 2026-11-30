@@ -154,14 +154,14 @@ export const brandStoryContent = {
 
 export const socialShowcaseContent = {
   heading: 'Nuestros reels en @firewingsbol.',
-  lead: 'Mirá cómo salen nuestras alitas, el ambiente nocturno en Green Plaza y las promociones activas directamente en los reels oficiales de Fire Wings.',
-  ctaLabel: 'Ver todos los reels',
+  lead: 'Reproducí directamente aquí nuestras alitas recién salidas de cocina y las noches en Green Plaza. Mirá el resto de videos y novedades en nuestra cuenta oficial.',
+  ctaLabel: 'Ver más reels en Instagram',
   cards: [
     {
       id: 'reel-dyyqbrpa72q',
       tag: 'Reel oficial · @firewingsbol',
       title: 'Sabor intenso recién salido de cocina',
-      caption: 'Abrí el reel oficial en Instagram y mirá el glaseado y crocante en detalle.',
+      caption: 'Tocá reproducir para ver el glaseado, las papas y las salsas en detalle.',
       url: {
         value: 'https://www.instagram.com/reel/DYYQBRPA72q/',
         status: 'verified',
@@ -175,7 +175,7 @@ export const socialShowcaseContent = {
       id: 'reel-dag0onqspiq',
       tag: 'Reel oficial · Green Plaza',
       title: 'Noches de alitas y amigos en el centro',
-      caption: 'Mirá el reel oficial de Fire Wings en Tarija y vení a disfrutar de 17:30 a 22:30.',
+      caption: 'Mirá cómo salen las bandejas de Fire Wings en Tarija de 17:30 a 22:30.',
       url: {
         value: 'https://www.instagram.com/reel/DaG0oNQsPIQ/',
         status: 'verified',
@@ -184,20 +184,6 @@ export const socialShowcaseContent = {
       },
       imageKey: 'ambience',
       imageAlt: 'Mesa nocturna con bandeja de alitas crocantes y papas rústicas.',
-    },
-    {
-      id: 'reel-dl3ckfcrfx1',
-      tag: 'Reel oficial · Combos y promos',
-      title: 'Combos y salsas de la casa',
-      caption: 'Tocá para reproducir el reel en Instagram y conocer nuestras combinaciones.',
-      url: {
-        value: 'https://www.instagram.com/reel/DL3ckfCRFx1/',
-        status: 'verified',
-        sourceIds: ['client-provided-reel-2026-11-30'],
-        checkedAt: '2026-11-30',
-      },
-      imageKey: 'combo',
-      imageAlt: 'Bandeja para compartir con alitas glaseadas, papas doradas y tres salsas.',
     },
   ] satisfies readonly SocialReelCard[],
 } as const;
